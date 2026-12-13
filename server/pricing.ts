@@ -201,3 +201,65 @@ export function maskEmail(email: string): string {
   if (!domain) return "***";
   return `${name.slice(0, 2)}***@${domain}`;
 }
+
+export interface DayWindow { startMin: number; endMin: number }
+export interface SlotWindow { startMin: number; endMin: number }
+
+export function timeToMin(value: string): number | null {
+  const match = /^(\d{2}):(\d{2})$/.exec(value);
+  if (!match) return null;
+  const hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  if (hours > 23 || minutes > 59) return null;
+  return hours * 60 + minutes;
+}
+
+export function minToTime(value: number): string {
+  return `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`;
+}
+
+export function minutesNow(now = new Date()): number {
+  return now.getHours() * 60 + now.getMinutes();
+}
+
+export function weekdayOf(value: string): number {
+  const date = parseISODate(value);
+  if (!date) throw new AppError(400, "INVALID_DATE");
+  return date.getUTCDay();
+}
+
+export function isValidISODate(value: string): boolean {
+  return parseISODate(value) !== null;
+}
+
+export function daysBetween(from: string, to: string): number {
+  const a = parseISODate(from);
+  const b = parseISODate(to);
+  if (!a || !b) throw new AppError(400, "INVALID_DATE");
+  return Math.round((b.getTime() - a.getTime()) / 86_400_000);
+}
+
+export function makeAppointmentCode(random: () => number = Math.random): string {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let out = "";
+  for (let i = 0; i < 4; i += 1) out += alphabet[Math.floor(random() * alphabet.length)];
+  return `VLN-${out}`;
+}
+
+export function buildSlots(input: {
+  window: DayWindow;
+  durationMin: number;
+  stepMin: number;
+  busy: SlotWindow[];
+  earliestStartMin: number;
+}): Array<{ time: string; startMin: number; endMin: number }> {
+  const { window, durationMin, stepMin, busy, earliestStartMin } = input;
+  const slots: Array<{ time: string; startMin: number; endMin: number }> = [];
+  const first = Math.max(window.startMin, Math.ceil(earliestStartMin / stepMin) * stepMin);
+  for (let startMin = first; startMin + durationMin <= window.endMin; startMin += stepMin) {
+    const endMin = startMin + durationMin;
+    if (busy.some((slot) => startMin < slot.endMin && slot.startMin < endMin)) continue;
+    slots.push({ time: minToTime(startMin), startMin, endMin });
+  }
+  return slots;
+}

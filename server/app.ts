@@ -663,7 +663,7 @@ export function createApp(options: AppOptions = {}): { app: Express; db: Db } {
 
       const row = db
         .prepare("SELECT * FROM appointments WHERE id = ?")
-        .get(Number(result.lastInsertRowid)) as AppointmentRow;
+        .get(Number(result.lastInsertRowid)) as unknown as AppointmentRow;
       res.status(201).json({ appointment: appointmentOut(row, service, stylist), alreadyBooked: false });
     } catch (err) {
       next(err);
@@ -909,7 +909,7 @@ export function createApp(options: AppOptions = {}): { app: Express; db: Db } {
     res.json({ appointments });
   });
 
-  admin.get("/appointments.csv", (req, res) => {
+  admin.get("/appointments.csv", (_req, res) => {
     const rows = db
       .prepare("SELECT * FROM appointments ORDER BY date DESC, start_min DESC")
       .all() as unknown as AppointmentRow[];
@@ -970,7 +970,7 @@ export function createApp(options: AppOptions = {}): { app: Express; db: Db } {
         now(),
         id
       );
-      const updated = db.prepare("SELECT * FROM appointments WHERE id = ?").get(id) as AppointmentRow;
+      const updated = db.prepare("SELECT * FROM appointments WHERE id = ?").get(id) as unknown as AppointmentRow;
       res.json({
         appointment: appointmentOut(
           updated,
@@ -1019,7 +1019,7 @@ export function createApp(options: AppOptions = {}): { app: Express; db: Db } {
         );
       const row = db
         .prepare("SELECT * FROM services WHERE id = ?")
-        .get(Number(result.lastInsertRowid)) as ServiceRow;
+        .get(Number(result.lastInsertRowid)) as unknown as ServiceRow;
       res.status(201).json({ service: serviceOut(row) });
     } catch (err) {
       next(err);

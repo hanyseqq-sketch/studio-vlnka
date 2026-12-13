@@ -1,73 +1,49 @@
-# Primavera Hostel (TESTOVACÍ DEMO)
+# Studio Vlnka
 
-Testovací demo rezervační web pro fiktivní hostel **Primavera Hostel**. Nejde o skutečný hostel, nejde o Airbnb a nejde o produkční službu. Web nepřijímá platby, neposílá skutečná potvrzení a nemá sbírat skutečné osobní údaje.
+Bilingual hair salon website starter for a fictional salon in Brno. It includes a services catalogue, stylist profiles, live slot availability, appointment requests, an admin area, SQLite persistence and Render Docker configuration.
 
-> Důležité: na bezplatném hostingu (Render Free) je SQLite úložiště dočasné. Rezervace se mohou po restartu, spánku nebo novém nasazení ztratit.
+## Run locally
 
-## Stack
+Requires Node.js 24 or newer.
 
-- Frontend: React 19 + TypeScript + Vite + React Router 7
-- Backend: Node.js + Express 4 + TypeScript (`node --import tsx`)
-- Databáze: SQLite přes vestavěný `node:sqlite` (Node 24)
-- Validace: Zod
-- Bezpečnost: Helmet, httpOnly session cookie, CSRF token pro admin mutace, rate limiting, same-origin kontrola pro veřejné POST formuláře
-- Testy: Vitest + Supertest
-
-## Rychlý start
-
-Požadavky: Node.js 24+.
-
-```bash
-npm install
+```sh
+npm ci
 cp .env.example .env
-# Set ADMIN_EMAIL and ADMIN_PASSWORD in .env before starting the app.
+# Set ADMIN_EMAIL and ADMIN_PASSWORD in .env
 npm run dev
 ```
 
-- Frontend: http://localhost:5173
-- API: http://localhost:5174
+Open <http://localhost:5173>. The API runs on <http://localhost:5174>.
 
-## Skripty
+## Commands
 
-```bash
-npm run dev        # Vite + API server
-npm run typecheck  # TypeScript kontrola
-npm test           # Vitest
-npm run build      # produkční frontend build
-npm start          # produkční server (servíruje dist + API)
+```sh
+npm run dev        # API and Vite development servers
+npm run typecheck  # TypeScript validation
+npm run build      # Typecheck and production frontend build
+npm test           # API and pricing tests
+npm start          # Production server
 ```
 
-## Administrátorský účet
+## Features
 
-Při prvním spuštění nastavte vlastní `ADMIN_EMAIL` a `ADMIN_PASSWORD` v lokálním `.env` nebo v tajných proměnných hostingu. Server se bez nich nespustí. Přihlašovací údaje nezadávejte do zdrojových souborů ani repozitáře; `.env` je ignorovaný Gitem.
+- Czech and English public site
+- Salon services with prices and duration, stylist profiles and schedules
+- Availability lookup and appointment request flow
+- Admin area for salon services, stylists, schedules, appointments, messages and settings
+- Express API, SQLite database, input validation, session authentication, CSRF protection and rate limits
+- Dockerfile and Render Blueprint configuration
 
-## Struktura
+## Configure before using with customers
 
-- `src/` — veřejný web + admin SPA
-- `server/` — Express API, SQLite schéma/seed, auth, pricing
-- `public/images/` — optimalizované ilustrační obrázky
-- `tests/` — unit/API testy
-- `docs/DEPLOYMENT.md` — nasazení a handover
-- `docs/screenshots/` — UI screenshoty z kontroly
+This project is a starter/demo, not a configured real business. Replace sample salon names, staff, service prices, contact details, opening hours, reviews, legal copy and illustrations. Set secure admin credentials in the hosting environment; never commit `.env`. Appointment requests are stored in the database, but the demo does not email confirmations or take payment. Add and verify those integrations before relying on bookings in production.
 
-## Co je demo
+Render reads `render.yaml` and builds the included Dockerfile. The free instance uses temporary disk unless persistent storage is added; SQLite records can be lost when the service restarts or redeploys.
 
-- Rezervace se ukládá jako demo záznam (`pending/confirmed/cancelled`), neprobíhá platba.
-- Recenze jsou ilustrační a jsou v UI označené.
-- Fotografie jsou ilustrační/licencované (viz Credits).
-- Kontaktní formulář a newsletter se ukládají lokálně; neposílají e-maily.
+## Layout
 
-## Důležité proměnné prostředí
-
-Viz `.env.example`. Nikdy necommitujte `.env` ani `data/*.db`.
-
-
-## Bezplatný Render Free
-
-Pro testovací zveřejnění lze použít Render Free Web Service. Funguje veřejná URL a rezervační formulář, ale:
-- SQLite data jsou na Free instanci dočasná (mohou zmizet po restartu/spánku/deploy).
-- Služba může po neaktivitě usnout.
-- Nepoužívejte skutečné osobní údaje.
-- Nepřidávejte platby ani placené služby.
-
-Viz `docs/PUBLIC_DEPLOY.md` a `docs/DEPLOYMENT.md`.
+- `src/` — React salon website and admin interface
+- `server/` — Express API, salon schema/seed, authentication and scheduling
+- `public/` — static assets
+- `tests/` — API and pricing checks
+- `docs/` — deployment notes and screenshots

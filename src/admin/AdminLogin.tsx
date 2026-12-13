@@ -15,7 +15,7 @@ export default function AdminLogin() {
 
   useEffect(() => {
     document.body.classList.add("admin-body");
-    document.title = "Přihlášení — Primavera Hostel admin";
+    document.title = "Přihlášení — Studio Vlnka";
     return () => document.body.classList.remove("admin-body");
   }, []);
 
@@ -52,9 +52,9 @@ export default function AdminLogin() {
     <div className="admin-login">
       <aside className="admin-login-aside">
         <Link to="/" className="brand" style={{ textDecoration: "none" }}>
-          <span className="brand-name">Primavera Hostel</span>
+          <span className="brand-name">Studio Vlnka</span>
           <span className="brand-sub" style={{ color: "rgba(248,243,233,.5)" }}>
-            Barcelona · Eixample
+            Kadeřnictví · Brno
           </span>
         </Link>
         <div>
@@ -78,7 +78,7 @@ export default function AdminLogin() {
             Zabezpečená část
           </span>
           <h1 className="mt-1">Přihlášení</h1>
-          <p>Přístup do administrace Primavera Hostel.</p>
+          <p>Přístup do administrace salonu.</p>
 
           <div className="field">
             <label htmlFor="admin-email">E-mail</label>

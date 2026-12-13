@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Primavera Hostel">
-  <rect width="64" height="64" rx="14" fill="#3e4b36"/>
-  <path d="M32 14c8.6 0 15.6 6.7 15.6 15S40.6 47 32 50c-8.6-3-15.6-12.7-15.6-21S23.4 14 32 14Z" fill="none" stroke="#f8f3e9" stroke-width="2.4"/>
-  <path d="M32 23v27" stroke="#f8f3e9" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M32 28c-4 1-7 4-8 8m8-3c4-1 6.5-3.6 7.5-7m-7.5 13c-3.4-.8-5.8-2.6-7-5.4m7 1.4c3.2-.6 5.5-2.4 6.7-5" stroke="#f8f3e9" stroke-width="2" stroke-linecap="round" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Studio Vlnka">
+  <rect width="64" height="64" rx="32" fill="#915f5d"/>
+  <path d="M15 22c5 0 8 20 17 20s12-20 17-20" fill="none" stroke="#fff8f2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M19 30c4 0 7 15 13 15s9-15 13-15" fill="none" stroke="#e9cfc5" stroke-width="2" stroke-linecap="round"/>
 </svg>

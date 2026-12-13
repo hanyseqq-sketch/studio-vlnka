@@ -1,9 +1,9 @@
 {
-  "name": "primavera-hostel",
+  "name": "studio-vlnka",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Primavera Hostel — boutique hostel booking experience (demonstration project)",
+  "description": "Studio Vlnka — bilingual hair salon website and appointment demo for Brno",
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "tsx watch server/index.ts",

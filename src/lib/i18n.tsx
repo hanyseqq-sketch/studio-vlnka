@@ -11,8 +11,8 @@ import {
 export type Lang = "cs" | "en";
 
 const cs = {
-  "demo.bannerTitle": "TESTOVACÍ DEMO",
-  "demo.bannerText": "Nejde o skutečný hostel. Rezervace jsou jen testovací, data se mohou po restartu smazat. Nezadávejte skutečné osobní údaje a neplatí se zde žádné platby. neboj nepodelam tě fecks)",
+  "demo.bannerTitle": "UKÁZKOVÝ WEB",
+  "demo.bannerText": "Studio Vlnka je demonstrační projekt. Objednávky jsou ukázkové, e-maily se neodesílají a platby neprobíhají.",
   "nav.home": "Domů",
   "nav.rooms": "Pokoje",
   "nav.gallery": "Galerie",
@@ -323,14 +323,14 @@ const cs = {
   "newsletter.success": "Hotovo. Děkujeme, že nám necháváte e-mail.",
   "newsletter.error": "Přihlášení se nepodařilo.",
 
-  "footer.tagline": "Boutique hostel v srdci Eixample. Malý dům, velké světlo.",
+  "footer.tagline": "Kadeřnické studio v Brně. Vlasy, péče a čas pro vás.",
   "footer.explore": "Objevte",
   "footer.practical": "Praktické",
   "footer.legal": "Právní informace",
   "footer.contact": "Kontakt",
   "footer.rights": "Všechna práva vyhrazena.",
   "footer.demo":
-    "Primavera Hostel je TESTOVACÍ DEMO projekt. Ubytování, ceny, recenze i poloha jsou ilustrační. Nejde o skutečnou nabídku ubytování, nepřijímáme platby a nevyžadujeme skutečné osobní údaje.",
+    "Studio Vlnka je ukázkový projekt. Kontaktní údaje, ceník i tým jsou ilustrační. Objednávky nejsou závazné.",
   "footer.credits": "Fotografie: Pexels (ilustrační), Sagrada Familia: Alvesgaspar, CC BY-SA 4.0.",
   "footer.creditsLink": "Zdroje fotografií",
   "footer.newsletter": "Newsletter",
@@ -357,8 +357,8 @@ type Dict = typeof cs;
 type Key = keyof Dict;
 
 const en: Record<Key, string> = {
-  "demo.bannerTitle": "TEST DEMO",
-  "demo.bannerText": "This is not a real hostel. Bookings are test-only, data may be deleted after restart. Do not enter real personal data and no payments are accepted.",
+  "demo.bannerTitle": "DEMO WEBSITE",
+  "demo.bannerText": "Studio Vlnka is a demonstration project. Appointment requests are samples; no emails or payments are processed.",
   "nav.home": "Home",
   "nav.rooms": "Rooms",
   "nav.gallery": "Gallery",
@@ -669,14 +669,14 @@ const en: Record<Key, string> = {
   "newsletter.success": "Done. Thank you for leaving your email.",
   "newsletter.error": "Subscription failed.",
 
-  "footer.tagline": "A boutique hostel in the heart of Eixample. A small house, a lot of light.",
+  "footer.tagline": "A hair salon in Brno. Hair, care and time for you.",
   "footer.explore": "Explore",
   "footer.practical": "Practical",
   "footer.legal": "Legal",
   "footer.contact": "Contact",
   "footer.rights": "All rights reserved.",
   "footer.demo":
-    "Primavera Hostel is a TEST DEMO project. Property, rates, reviews and location are illustrative. Not a real accommodation offer, no payments, no real personal data required.",
+    "Studio Vlnka is a demo project. Contact details, prices and staff are illustrative. Appointment requests are not binding.",
   "footer.credits": "Photography: Pexels (illustrative), Sagrada Familia: Alvesgaspar, CC BY-SA 4.0.",
   "footer.creditsLink": "Photo credits",
   "footer.newsletter": "Newsletter",

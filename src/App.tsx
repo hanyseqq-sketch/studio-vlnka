@@ -2,10 +2,7 @@ import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
-import Rooms from "./pages/Rooms";
-import RoomDetail from "./pages/RoomDetail";
 import Booking from "./pages/Booking";
-import Confirmation from "./pages/Confirmation";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 import Legal from "./pages/Legal";
@@ -37,11 +34,8 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/rooms" element={<Rooms />} />
-          <Route path="/rooms/:slug" element={<RoomDetail />} />
+          <Route path="/services" element={<Home />} />
           <Route path="/booking" element={<Booking />} />
-          <Route path="/confirmation" element={<Confirmation />} />
-          <Route path="/confirmation/:code" element={<Confirmation />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Legal page="privacy" />} />
