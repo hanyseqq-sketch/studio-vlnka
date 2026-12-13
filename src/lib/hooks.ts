@@ -23,6 +23,12 @@ const REVEAL_TARGETS = [
   "main .booking-layout > *",
   "main .confirmation-grid > *",
   "main .quote-band .container > *",
+  "main .salon-intro-grid > *",
+  "main .salon-service-card",
+  "main .stylist-card",
+  "main .ritual-card",
+  "main .salon-quote .container > *",
+  "main .book-cta-inner > *",
   "main .prose",
 ].join(",");
 
