@@ -406,8 +406,12 @@ export function createApp(options: AppOptions = {}): { app: Express; db: Db } {
         },
       },
       crossOriginEmbedderPolicy: false,
-      referrerPolicy: { policy: "no-referrer" },
-      strictTransportSecurity: process.env.COOKIE_SECURE === "1" ? undefined : false,
+      referrerPolicy: { policy: "strict-origin-when-cross-origin" },
+      strictTransportSecurity: isProd
+        ? { maxAge: 31_536_000, includeSubDomains: true }
+        : false,
+      xContentTypeOptions: true,
+      xFrameOptions: { action: "deny" },
     })
   );
   app.use(express.json({ limit: "64kb" }));
