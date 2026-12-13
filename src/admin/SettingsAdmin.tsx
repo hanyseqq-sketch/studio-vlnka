@@ -109,7 +109,7 @@ export default function SettingsAdmin() {
     }
     setChangingPassword(true);
     try {
-      await request("/api/admin/me/password", {
+      await request("/api/admin/password", {
         method: "POST",
         body: { currentPassword: passwords.current, newPassword: passwords.next },
       });
