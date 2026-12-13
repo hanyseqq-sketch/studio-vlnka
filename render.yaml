@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: studio-vlnka
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server/app.ts
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: TRUST_PROXY
+        fromEnvironment: true
+    autoDeploy:
+      pauseBuildBehindPr: false
+      manualApprove: false
