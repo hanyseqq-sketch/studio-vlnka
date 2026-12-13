@@ -420,8 +420,18 @@ export function createApp(options: AppOptions = {}): { app: Express; db: Db } {
       const allowed = (process.env.ALLOWED_ORIGIN || "")
         .split(",")
         .map((x) => x.trim())
-        .filter(Boolean);
-      const ok = allowed.length ? allowed.includes(o.origin) : o.host === req.headers.host;
+        .filter(Boolean)
+        .map((value) => {
+          try {
+            // Accept a bare hostname or a URL with a trailing slash in Render env vars.
+            return new URL(value.includes("://") ? value : `https://${value}`).origin;
+          } catch {
+            return "";
+          }
+        });
+      const requestHost = req.headers.host?.toLowerCase();
+      const sameOrigin = Boolean(requestHost && o.host.toLowerCase() === requestHost);
+      const ok = sameOrigin || allowed.includes(o.origin);
       if (!ok) return res.status(403).json({ error: "ORIGIN_REJECTED" });
     } catch {
       return res.status(403).json({ error: "ORIGIN_REJECTED" });
