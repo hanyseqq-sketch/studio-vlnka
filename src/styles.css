@@ -3637,6 +3637,7 @@ table.table {
 
 /* A more distinctive, editorial salon experience */
 .salon-header{background:rgba(251,246,241,.88);border-bottom-color:rgba(75,49,49,.09);box-shadow:0 6px 24px rgba(58,37,37,.035)}
+.salon-brand{flex-direction:row;align-items:center}
 .salon-brand .brand-mark{box-shadow:0 5px 14px rgba(112,71,71,.18);transition:transform .35s var(--ease),border-radius .35s var(--ease)}
 .salon-brand:hover .brand-mark{transform:rotate(-8deg) scale(1.05);border-radius:11px}
 .salon-hero{min-height:min(810px,calc(100svh - 76px));background:linear-gradient(112deg,#fbf6f1 0%,#fbf6f1 52%,#f0e2d9 52%,#ead7cc 100%)}
