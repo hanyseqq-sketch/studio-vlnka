@@ -7,6 +7,7 @@ import { usePageMeta } from "../lib/seo";
 import type { Service, Stylist } from "../lib/types";
 import { Marquee } from "../components/ui/marquee";
 import HeroHeadline from "../components/HeroHeadline";
+const CinematicScroll = lazy(() => import("../components/CinematicScroll"));
 const SplitText = lazy(() => import("../components/SplitText"));
 const TextEffect = lazy(() => import("../components/motion-primitives/text-effect").then((m) => ({ default: m.TextEffect })));
 const Magnetic = lazy(() => import("../components/motion-primitives/magnetic").then((m) => ({ default: m.Magnetic })));
@@ -31,6 +32,7 @@ export default function Home() {
   }, []);
 
   return <>
+    <Suspense fallback={null}><CinematicScroll /></Suspense>
     <section className="salon-hero">
       <picture className="salon-hero-art" aria-hidden="true">
         <img src="/images/studio-hero.jpg" alt="" fetchPriority="high" />
