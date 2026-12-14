@@ -496,7 +496,9 @@ h3.display {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url("/images/hero-texture.svg") repeat;
+  background:
+    radial-gradient(ellipse at 70% 22%, rgba(212, 180, 115, 0.1), transparent 40%),
+    #11100e;
 }
 
 .hero-media img {
@@ -757,8 +759,7 @@ h3.display {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/images/leather-texture.svg") repeat;
-  opacity: 0.3;
+  background: linear-gradient(135deg, rgba(212, 180, 115, 0.04), transparent 50%, rgba(0, 0, 0, 0.16));
   pointer-events: none;
 }
 
@@ -1667,5 +1668,1226 @@ h3.display {
     flex-direction: column;
     gap: 16px;
     text-align: center;
+  }
+}
+
+/* ========== Studio Vlnka salon pages ========== */
+
+:root {
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-body: "Inter Variable", "Inter", sans-serif;
+}
+
+.salon-header {
+  background: rgba(10, 10, 13, 0.94);
+  border-bottom-color: rgba(212, 180, 115, 0.16);
+}
+
+.salon-brand {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.salon-brand > span:last-child {
+  display: grid;
+  gap: 5px;
+}
+
+.salon-brand .brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(212, 180, 115, 0.58);
+  border-radius: 50%;
+  color: var(--gold-accents);
+  font: italic 1.55rem/1 var(--font-display);
+}
+
+.salon-brand .brand-name {
+  color: var(--fg);
+  font-size: 1.25rem;
+  letter-spacing: 0.015em;
+}
+
+.salon-brand .brand-sub {
+  letter-spacing: 0.2em;
+}
+
+.nav-main a {
+  color: rgba(245, 240, 232, 0.74);
+}
+
+.btn-olive {
+  --btn-bg: var(--gold-accents);
+  --btn-border: var(--gold-accents);
+  --btn-fg: var(--bg);
+}
+
+.btn-olive:hover {
+  --btn-bg: var(--gold-warm);
+  --btn-border: var(--gold-warm);
+}
+
+.desk-only {
+  display: inline-flex;
+}
+
+.salon-hero {
+  position: relative;
+  min-height: min(790px, calc(100svh - 80px));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 50%, rgba(119, 82, 50, 0.3), transparent 40%),
+    linear-gradient(110deg, #0a0a0d 0%, #17130f 62%, #241b14 100%);
+}
+
+.salon-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 180, 115, 0.5), transparent);
+  content: "";
+}
+
+.salon-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-block: clamp(80px, 11vw, 144px);
+}
+
+.salon-hero .eyebrow,
+.salon-hero h1,
+.salon-hero .lead,
+.salon-hero-actions,
+.hero-note {
+  max-width: 700px;
+}
+
+.salon-hero h1 {
+  margin-top: 24px;
+  font-size: clamp(3.2rem, 7.4vw, 7rem);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.salon-hero h1 i,
+.salon-intro h2 i,
+.book-cta-inner h2 i {
+  color: var(--gold-accents);
+  font-weight: 400;
+}
+
+.salon-hero .lead {
+  max-width: 490px;
+  margin-top: 26px;
+}
+
+.salon-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 34px;
+}
+
+.salon-hero-actions .btn,
+.salon-hero-actions .text-link,
+.book-cta-inner .btn,
+.service-meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.text-link {
+  color: var(--fg);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.text-link:hover {
+  color: var(--gold-accents);
+}
+
+.salon-hero-art {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: max(2vw, calc((100vw - 1300px) / 2));
+  width: min(46vw, 620px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border: 1px solid rgba(212, 180, 115, 0.18);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.42);
+}
+
+.salon-hero-art::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(10, 10, 13, 0.1), rgba(10, 10, 13, 0.34));
+  content: "";
+}
+
+.salon-hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 58px;
+  color: var(--muted-light);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+}
+
+.hero-note-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(212, 180, 115, 0.6);
+  border-radius: 50%;
+  color: var(--gold-accents);
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.hero-note-dot {
+  color: var(--gold-accents);
+}
+
+.hero-side-note {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  color: rgba(245, 240, 232, 0.45);
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  writing-mode: vertical-rl;
+}
+
+.salon-intro {
+  background: #11100e;
+}
+
+.salon-intro-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.75fr;
+  gap: 12%;
+  align-items: end;
+}
+
+.salon-intro h2,
+.book-cta-inner h2 {
+  margin-top: 20px;
+  font-size: clamp(2.6rem, 5vw, 4.7rem);
+}
+
+.intro-copy p {
+  color: var(--muted-light);
+  font-size: 1.02rem;
+  line-height: 1.85;
+}
+
+.intro-copy .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 23px;
+}
+
+.salon-ticker {
+  overflow: hidden;
+  border-block: 1px solid rgba(212, 180, 115, 0.2);
+  background: #1c1712;
+}
+
+.salon-marquee {
+  display: flex;
+  width: max-content;
+  gap: clamp(28px, 5vw, 76px);
+  padding: 18px 0;
+  animation: salon-marquee 34s linear infinite;
+}
+
+.salon-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  color: rgba(245, 240, 232, 0.78);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+.salon-marquee-item b {
+  color: var(--gold-accents);
+}
+
+@keyframes salon-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.salon-ritual {
+  background: linear-gradient(140deg, #181512, #0d0c0b 70%);
+}
+
+.ritual-heading {
+  max-width: 760px;
+  margin-bottom: 48px;
+}
+
+.ritual-heading h2 {
+  margin-top: 18px;
+  font-size: clamp(2.5rem, 5.2vw, 4.8rem);
+}
+
+.ritual-heading h2 i {
+  color: var(--gold-accents);
+  font-weight: 400;
+}
+
+.ritual-heading > p:last-child {
+  max-width: 52ch;
+  margin-top: 22px;
+  color: var(--muted-light);
+}
+
+.ritual-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+}
+
+.ritual-card {
+  min-height: 260px;
+  padding: clamp(22px, 3vw, 36px);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.ritual-card + .ritual-card {
+  border-left: 1px solid var(--border);
+}
+
+.ritual-index {
+  display: block;
+  margin-bottom: 34px;
+  color: var(--gold-accents);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+.ritual-index i {
+  color: var(--muted);
+  font-style: normal;
+}
+
+.ritual-card > svg {
+  width: 21px;
+  color: var(--gold-accents);
+  stroke-width: 1.4;
+}
+
+.ritual-card h3 {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+
+.ritual-card p {
+  margin-top: 10px;
+  color: var(--muted-light);
+  font-size: 0.84rem;
+}
+
+.ritual-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 26px;
+  color: var(--muted-light);
+  font-size: 0.8rem;
+}
+
+.text-link-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.salon-services {
+  background: #11100e;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 38px;
+}
+
+.section-head h2 {
+  margin-top: 14px;
+  font-size: clamp(2.3rem, 4.3vw, 4rem);
+}
+
+.section-head > .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  white-space: nowrap;
+}
+
+.salon-service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.salon-service-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, #211c17, #151310);
+  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.salon-service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 180, 115, 0.45);
+}
+
+.salon-service-card.skeleton {
+  min-height: 360px;
+  background: linear-gradient(100deg, #171512 20%, #211c17 38%, #171512 58%);
+  background-size: 200% 100%;
+  animation: surface-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes surface-shimmer {
+  to { background-position: -200% 0; }
+}
+
+.service-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 160px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(212, 180, 115, 0.22), transparent 58%),
+    linear-gradient(145deg, #37291d, #171310);
+}
+
+.service-art::before {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(212, 180, 115, 0.22);
+  content: "";
+}
+
+.service-art span {
+  color: rgba(212, 180, 115, 0.82);
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+}
+
+.service-art-1 { background-color: #30251d; }
+.service-art-2 { background-color: #29231c; }
+.service-art-3 { background-color: #241d18; }
+
+.service-card-body {
+  padding: 20px;
+}
+
+.service-card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+}
+
+.service-card-title h3 {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.service-card-title > span {
+  color: var(--gold-accents);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.service-card-body > p {
+  min-height: 74px;
+  margin-top: 12px;
+  color: var(--muted-light);
+  font-size: 0.8rem;
+}
+
+.service-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted-light);
+  font-size: 0.75rem;
+}
+
+.service-meta a {
+  color: var(--gold-accents);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.salon-footnote {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.salon-quote {
+  padding-block: clamp(56px, 8vw, 100px);
+  background: #1b1712;
+  text-align: center;
+}
+
+.quote-inner > svg {
+  color: var(--gold-accents);
+}
+
+.quote-inner p {
+  max-width: 26ch;
+  margin: 20px auto;
+  font: clamp(1.8rem, 3.6vw, 3rem)/1.2 var(--font-display);
+}
+
+.quote-inner > span {
+  color: var(--gold-accents);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+}
+
+.salon-team {
+  background: #0e0d0c;
+}
+
+.team-note {
+  color: var(--muted-light);
+  font-size: 0.8rem;
+}
+
+.salon-team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stylist-card {
+  min-width: 0;
+}
+
+.stylist-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 0.86;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: radial-gradient(ellipse at 50% 30%, #4a3524, #1a1510 68%);
+}
+
+.stylist-art > span {
+  color: rgba(212, 180, 115, 0.66);
+  font: 4rem var(--font-display);
+}
+
+.stylist-art > small {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  color: var(--gold-accents);
+}
+
+.stylist-card .eyebrow {
+  font-size: 0.56rem;
+}
+
+.stylist-card h3 {
+  margin-top: 6px;
+  font: 1.6rem var(--font-display);
+}
+
+.stylist-card > p:last-child {
+  margin-top: 8px;
+  color: var(--muted-light);
+  font-size: 0.8rem;
+}
+
+.salon-book-cta {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(72px, 10vw, 128px);
+  background:
+    radial-gradient(ellipse at 82% 8%, rgba(212, 180, 115, 0.14), transparent 34%),
+    linear-gradient(125deg, #201911, #11100e 72%);
+}
+
+.book-cta-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 0.7fr;
+  gap: 14%;
+  align-items: center;
+}
+
+.book-cta-inner > div:last-child > p:first-child {
+  max-width: 380px;
+  color: var(--muted-light);
+  line-height: 1.8;
+}
+
+.book-cta-inner .btn {
+  margin-top: 24px;
+}
+
+.cta-hours {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  color: var(--muted-light);
+  font-size: 0.76rem;
+}
+
+.cta-hours svg {
+  color: var(--gold-accents);
+}
+
+.site-footer.salon-footer {
+  background: #0d0c0b;
+}
+
+.salon-footer .brand-mark {
+  box-shadow: 0 0 0 1px rgba(212, 180, 115, 0.15);
+}
+
+.salon-footer .footer-col li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--muted-light);
+  font-size: 0.8rem;
+}
+
+.salon-footer .footer-col li svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--gold-accents);
+}
+
+.salon-footer .footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.salon-footer .footer-social > a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--gold-accents);
+}
+
+.salon-footer .footer-social small {
+  width: 100%;
+}
+
+.salon-footer .footer-bottom a {
+  color: inherit;
+}
+
+.contact-facts > .demo-note {
+  padding: 14px;
+  border: 1px solid var(--border);
+  color: var(--muted-light);
+  font-size: 0.76rem;
+}
+
+.look-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.look-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 12px 20px;
+}
+
+.look-art {
+  position: relative;
+  grid-row: span 3;
+  min-height: 230px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(212, 180, 115, 0.2);
+  background: #30251d;
+}
+
+.look-swatch {
+  width: 45%;
+  height: 82%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 48% 48% 26% 26%;
+  background: linear-gradient(135deg, #513228, #a9603d 45%, #d2a16b 62%, #442820);
+  transform: rotate(9deg);
+  box-shadow: 18px 18px 42px rgba(0, 0, 0, 0.3);
+}
+
+.look-sand .look-swatch {
+  background: linear-gradient(135deg, #53473a, #a48b6e 40%, #ddc79e 62%, #77634c);
+}
+
+.look-rose .look-swatch {
+  background: linear-gradient(135deg, #493431, #88615e 42%, #c8897f 62%, #5b3b37);
+}
+
+.look-chestnut .look-swatch {
+  background: linear-gradient(135deg, #29201d, #5b372b 42%, #a66c49 62%, #3b2822);
+}
+
+.look-number {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  color: rgba(245, 240, 232, 0.8);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+.look-card .eyebrow {
+  align-self: end;
+  font-size: 0.56rem;
+}
+
+.look-card h2 {
+  align-self: start;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.look-card > p:last-child {
+  color: var(--muted-light);
+  font-size: 0.82rem;
+}
+
+.look-note {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 48px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.look-note > p:not(.eyebrow) {
+  flex: 1;
+  color: var(--muted-light);
+  font-size: 0.8rem;
+}
+
+.look-note .eyebrow {
+  flex: none;
+}
+
+.legal-content {
+  max-width: 760px;
+}
+
+.legal-eyebrow {
+  display: flex;
+  margin-top: 38px;
+}
+
+.legal-content h1 {
+  margin: 12px 0 32px;
+}
+
+.legal-content h2 {
+  margin: 28px 0 10px;
+  font: 1.65rem var(--font-display);
+}
+
+.legal-content p {
+  margin-top: 12px;
+  color: var(--muted-light);
+}
+
+.legal-sample-note {
+  margin-top: 32px !important;
+  padding: 16px;
+  border: 1px solid var(--border);
+  color: var(--gold-very-warm) !important;
+  font-size: 0.8rem;
+}
+
+.booking-page {
+  padding-block: clamp(56px, 8vw, 96px);
+}
+
+.booking-heading {
+  max-width: 760px;
+  margin-bottom: 42px;
+}
+
+.booking-heading h1 {
+  margin-top: 16px;
+}
+
+.booking-heading .lead {
+  margin-top: 18px;
+}
+
+.booking-form {
+  max-width: 900px;
+  margin-inline: auto;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(255,255,255,.025), rgba(255,255,255,.008));
+}
+
+.booking-form-section {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 18px;
+  padding: clamp(22px, 4vw, 40px);
+  border-bottom: 1px solid var(--border);
+}
+
+.booking-step {
+  color: var(--gold-accents);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+}
+
+.booking-form-content h2 {
+  margin-bottom: 20px;
+  font: 1.7rem var(--font-display);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted-light);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.booking-form select,
+.booking-form input:not([type="checkbox"]),
+.booking-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #171411;
+  color: var(--fg);
+  font: 0.9rem var(--font-body);
+}
+
+.booking-form select:focus,
+.booking-form input:focus,
+.booking-form textarea:focus {
+  outline: 1px solid var(--gold-accents);
+  border-color: var(--gold-accents);
+}
+
+.booking-form textarea {
+  resize: vertical;
+}
+
+.booking-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.selected-service,
+.booking-demo-note {
+  margin-top: 12px;
+  color: var(--muted-light);
+  font-size: 0.8rem;
+}
+
+.slots-label,
+.notes-label {
+  margin-top: 20px;
+}
+
+.time-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.time-slot {
+  min-width: 72px;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.time-slot:hover,
+.time-slot.selected {
+  border-color: var(--gold-accents);
+  background: rgba(212, 180, 115, 0.1);
+  color: var(--gold-very-warm);
+}
+
+.booking-consent {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  color: var(--muted-light);
+  font-size: 0.78rem;
+}
+
+.booking-consent input {
+  accent-color: var(--gold-accents);
+  margin-top: 4px;
+}
+
+.booking-consent a {
+  color: var(--gold-accents);
+}
+
+.booking-submit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px clamp(22px, 4vw, 40px);
+}
+
+.booking-submit > p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-light);
+  font-size: 0.8rem;
+}
+
+.booking-submit > p svg {
+  color: var(--gold-accents);
+}
+
+.booking-demo-note {
+  padding: 0 clamp(22px, 4vw, 40px) 24px;
+}
+
+.booking-success {
+  max-width: 620px;
+  margin: 30px auto;
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid var(--border);
+  background: #15120f;
+  text-align: center;
+}
+
+.booking-success > svg {
+  margin: 0 auto 20px;
+  color: var(--gold-accents);
+}
+
+.booking-success .display {
+  margin: 12px 0;
+}
+
+.booking-success > p:not(.eyebrow) {
+  margin-top: 12px;
+  color: var(--muted-light);
+}
+
+.booking-code {
+  margin: 24px 0;
+  color: var(--gold-very-warm);
+  font-size: 1.4rem;
+  letter-spacing: 0.2em;
+}
+
+.booking-success .btn {
+  margin-top: 24px;
+}
+
+.form-message-error {
+  margin: 18px clamp(22px, 4vw, 40px) 0;
+}
+
+.gallery-artwork {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, #30251d, #171310);
+}
+
+@media (max-width: 1000px) {
+  .salon-service-grid,
+  .salon-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .salon-hero-art {
+    right: -8vw;
+    width: 52vw;
+    opacity: 0.55;
+  }
+
+  .salon-hero-inner {
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .header-actions {
+    gap: 10px;
+  }
+
+  .desk-only {
+    display: none;
+  }
+
+  .mobile-nav.is-open {
+    display: block;
+    border-top: 1px solid var(--border);
+    background: #0d0c0b;
+  }
+
+  .mobile-nav-inner {
+    display: grid;
+    gap: 0;
+    padding: 8px var(--gutter) 24px;
+  }
+
+  .mobile-nav-inner a:not(.btn) {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--fg);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .mobile-nav-inner .btn {
+    margin-top: 18px;
+  }
+
+  .salon-hero {
+    min-height: 700px;
+  }
+
+  .salon-hero-art {
+    top: 8%;
+    right: -24%;
+    width: 82vw;
+    transform: none;
+    opacity: 0.3;
+  }
+
+  .salon-hero-inner {
+    align-self: end;
+    padding-bottom: 72px;
+  }
+
+  .salon-hero h1 {
+    font-size: clamp(3rem, 12vw, 5.2rem);
+  }
+
+  .hero-side-note {
+    display: none;
+  }
+
+  .salon-intro-grid,
+  .book-cta-inner,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .ritual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ritual-card {
+    min-height: auto;
+  }
+
+  .ritual-card + .ritual-card {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
+  .ritual-index {
+    margin-bottom: 20px;
+  }
+
+  .section-head {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .salon-service-grid,
+  .salon-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .service-art {
+    height: 120px;
+  }
+
+  .service-card-body {
+    padding: 14px;
+  }
+
+  .service-card-body > p {
+    min-height: 0;
+  }
+
+  .stylist-art {
+    aspect-ratio: 0.92;
+  }
+
+  .look-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .look-note {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .booking-form-section {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .booking-submit {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .salon-hero {
+    min-height: 680px;
+  }
+
+  .salon-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .hero-note {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 38px;
+    font-size: 0.65rem;
+  }
+
+  .salon-service-grid,
+  .salon-team-grid,
+  .booking-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .salon-team-grid {
+    gap: 28px;
+  }
+
+  .stylist-art {
+    aspect-ratio: 1.1;
+  }
+
+  .look-card {
+    grid-template-columns: 1fr;
+  }
+
+  .look-art {
+    grid-row: auto;
+    min-height: 210px;
+  }
+
+  .booking-form-section {
+    display: block;
+  }
+
+  .booking-step {
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .salon-footer .footer-top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .salon-footer .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .salon-marquee {
+    animation: none;
+  }
+
+  .salon-service-card,
+  .btn,
+  .text-link {
+    transition: none;
+  }
+
+  .salon-service-card.skeleton {
+    animation: none;
   }
 }

@@ -20,7 +20,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
   && mkdir -p /app/data && chown -R app:app /app
 
 COPY package*.json ./
-RUN npm ci --omit=dev=false && npm cache clean --force
+RUN npm ci && npm cache clean --force
 
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/server ./server

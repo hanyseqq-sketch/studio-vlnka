@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   motion,
   useMotionValue,
@@ -44,8 +44,8 @@ export function Magnetic({
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const springX = reducedMotion ? undefined : useSpring(x, springOptions);
-  const springY = reducedMotion ? undefined : useSpring(y, springOptions);
+  const springX = useSpring(x, springOptions);
+  const springY = useSpring(y, springOptions);
 
   useEffect(() => {
     if (reducedMotion) {
