@@ -3579,3 +3579,74 @@ body {
     display: none;
   }
 }
+
+/* =========================================================
+   Large screens (Full HD and up)
+   Wider editorial frame, larger hero and roomier grids.
+   ========================================================= */
+
+@media (min-width: 1440px) {
+  :root {
+    --container: 1280px;
+  }
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --container: 1400px;
+    --gutter: 72px;
+    --section: 148px;
+  }
+
+  .salon-hero {
+    min-height: min(900px, calc(100svh - 80px));
+  }
+
+  .salon-hero h1 {
+    font-size: clamp(4rem, 6.2vw, 7.6rem);
+  }
+
+  .salon-hero-art {
+    width: min(42vw, 720px);
+  }
+
+  .salon-service-grid {
+    gap: 22px;
+  }
+
+  .salon-team-grid {
+    gap: 26px;
+  }
+
+  .look-grid {
+    gap: 36px;
+  }
+}
+
+/* The hero photograph drifts a little slower than the page when the
+   hero scrolls away, which gives the first screen some depth. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .salon-hero-art {
+      animation: hero-art-exit linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes hero-art-exit {
+  to {
+    translate: 0 -16%;
+    opacity: 0.45;
+  }
+}
+
+/* A real interior photograph under the hero gradient gives the first
+   screen depth without competing with the circular portrait. */
+.salon-hero {
+  background:
+    linear-gradient(110deg, rgba(10, 10, 13, 0.93) 0%, rgba(17, 14, 11, 0.84) 55%, rgba(30, 22, 16, 0.68) 100%),
+    radial-gradient(ellipse at 82% 50%, rgba(119, 82, 50, 0.28), transparent 40%),
+    url("/images/studio-interior.jpg") center / cover no-repeat;
+}
