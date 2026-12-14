@@ -6,7 +6,7 @@ import { useI18n } from "../lib/i18n";
 import { usePageMeta } from "../lib/seo";
 import type { Service, Stylist } from "../lib/types";
 import { Marquee } from "../components/ui/marquee";
-import ImmersiveSalonScene from "../components/ImmersiveSalonScene";
+import SalonHero from "../components/SalonHero";
 
 const money = (cents: number, en: boolean) =>
   new Intl.NumberFormat(en ? "en-GB" : "cs-CZ", {
@@ -30,7 +30,7 @@ export default function Home() {
 
   return (
     <div className="salon-home">
-      <ImmersiveSalonScene lang={en ? "en" : "cs"} />
+      <SalonHero />
 
       <section className="salon-intro section" id="about">
         <div className="container salon-intro-grid">
