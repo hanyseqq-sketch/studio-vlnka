@@ -4,10 +4,10 @@ import { useI18n } from "../lib/i18n";
 import { usePageMeta } from "../lib/seo";
 
 const looks = [
-  { cs: "Měděný lesk", en: "Copper glow", type: "look-copper", noteCs: "Teplé odlesky a jemné vrstvy", noteEn: "Warm tones and soft layers" },
-  { cs: "Písková blond", en: "Sandy blonde", type: "look-sand", noteCs: "Přirozený přechod od kořínků", noteEn: "A natural root blend" },
-  { cs: "Tichá růžová", en: "Quiet rose", type: "look-rose", noteCs: "Jemný tón a zdravý lesk", noteEn: "A soft tint and healthy shine" },
-  { cs: "Kaštanové vlny", en: "Chestnut waves", type: "look-chestnut", noteCs: "Pohyb, který drží tvar", noteEn: "Movement with lasting shape" },
+  { cs: "Studio", en: "The studio", type: "look-studio", image: "/images/studio-interior.jpg", noteCs: "Prostor připravený na pracovní pohyb, světlo a detail.", noteEn: "A space designed around movement, light and detail." },
+  { cs: "Péče o vlasy", en: "Hair care", type: "look-care", image: "/images/studio-styling.jpg", noteCs: "Klidná péče s důrazem na kontakt a přesný postup.", noteEn: "Calm care with attention to contact and process." },
+  { cs: "Precizní střih", en: "Precision cut", type: "look-cut", image: "/images/studio-hero.jpg", noteCs: "Kontrola linie, hmatu a finálního tvaru.", noteEn: "Control of line, texture and final shape." },
+  { cs: "Barva a lesk", en: "Colour and shine", type: "look-colour", image: "/images/studio-colour.jpg", noteCs: "Ilustrační barevná inspirace, ne výsledek konkrétního klienta.", noteEn: "Illustrative colour inspiration, not a result on a specific client." },
 ];
 
 export default function Gallery() {
@@ -35,7 +35,7 @@ export default function Gallery() {
               <article className="look-card" key={look.type}>
                 <div className={`look-art ${look.type}`} aria-hidden="true">
                   <span className="look-number">0{index + 1}</span>
-                  <span className="look-swatch" />
+                  <img src={look.image} alt="" loading="lazy" />
                 </div>
                 <p className="eyebrow">{en ? "Colour & shape" : "Barva a tvar"}</p>
                 <h2 className="display">{en ? look.en : look.cs}</h2>

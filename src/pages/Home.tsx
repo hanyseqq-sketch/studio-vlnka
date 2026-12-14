@@ -11,6 +11,12 @@ const TextEffect = lazy(() => import("../components/motion-primitives/text-effec
 const Magnetic = lazy(() => import("../components/motion-primitives/magnetic").then((m) => ({ default: m.Magnetic })));
 
 const money = (cents: number) => new Intl.NumberFormat("cs-CZ", { style: "currency", currency: "CZK", maximumFractionDigits: 0 }).format(cents / 100);
+const serviceImages = [
+  "/images/studio-hero.jpg",
+  "/images/studio-colour.jpg",
+  "/images/studio-styling.jpg",
+  "/images/studio-interior.jpg",
+];
 
 export default function Home() {
   const { lang } = useI18n();
@@ -25,7 +31,9 @@ export default function Home() {
 
   return <>
     <section className="salon-hero">
-      <div className="salon-hero-art" aria-hidden="true"><img src="/images/salon-hero.svg" alt="" fetchPriority="high" /></div>
+      <picture className="salon-hero-art" aria-hidden="true">
+        <img src="/images/studio-hero.jpg" alt="" fetchPriority="high" />
+      </picture>
       <div className="container salon-hero-inner">
         <Suspense fallback={<span className="eyebrow">{en ? "A little salon in Brno" : "Malé kadeřnické studio v Brně"}</span>}><TextEffect as="span" className="eyebrow" per="word" preset="fade-in-blur">{en ? "A little salon in Brno" : "Malé kadeřnické studio v Brně"}</TextEffect></Suspense>
         <h1 className="display">{en ? <>Good hair.<br/><i>Good feeling.</i></> : <>Vlasy, ve kterých<br/><i>se cítíte sami sebou.</i></>}</h1>
@@ -45,7 +53,7 @@ export default function Home() {
     <section className="salon-ritual section" aria-labelledby="ritual-title"><div className="container"><div className="ritual-heading"><p className="eyebrow">{en ? "Your visit, your way" : "Návštěva podle vás"}</p><h2 className="display" id="ritual-title">{en ? <>Good hair starts<br/>with <i>a good conversation.</i></> : <>Dobrý účes začíná<br/><i>dobrým rozhovorem.</i></>}</h2><p>{en ? "No one-size-fits-all looks. Just a little time to understand what feels like you." : "Žádné účesy jako přes kopírák. Jen chvíle na to zjistit, co se líbí právě vám."}</p></div><div className="ritual-grid"><article className="ritual-card"><span className="ritual-index">01 <i>/ 03</i></span><MessageCircle aria-hidden="true"/><h3>{en ? "We listen first." : "Nejdřív nasloucháme."}</h3><p>{en ? "Your routine, your references, your questions. We start where you are." : "Vaše každodenní rutina, inspirace i otázky. Začínáme u vás."}</p></article><article className="ritual-card"><span className="ritual-index">02 <i>/ 03</i></span><Scissors aria-hidden="true"/><h3>{en ? "We make a plan together." : "Plán tvoříme společně."}</h3><p>{en ? "We talk through the cut, colour and upkeep before we pick up the scissors." : "O střihu, barvě i následné péči se domluvíme dřív, než vezmeme do ruky nůžky."}</p></article><article className="ritual-card"><span className="ritual-index">03 <i>/ 03</i></span><Heart aria-hidden="true"/><h3>{en ? "You leave feeling like you." : "Odcházíte pořád sama sebou."}</h3><p>{en ? "A look made for your real life, with simple tips to keep it feeling good." : "Účes pro váš skutečný život a pár jednoduchých tipů, jak si ho užít i doma."}</p></article></div><div className="ritual-bottom"><span>{en ? "A thoughtful little studio in Brno." : "Malé studio v Brně. Osobní přístup bez spěchu."}</span><Link className="text-link text-link-light" to="/booking">{en ? "Plan your visit" : "Naplánovat návštěvu"}<ArrowRight size={15}/></Link></div></div></section>
 
     <section className="section salon-services" id="services"><div className="container"><div className="section-head"><div><p className="eyebrow">{en ? "The menu" : "Naše služby"}</p><Suspense fallback={<h2 className="display salon-split-heading">{en ? "A little care goes a long way." : "Vlasy v dobrých rukou."}</h2>}><SplitText text={en ? "A little care goes a long way." : "Vlasy v dobrých rukou."} className="display salon-split-heading" tag="h2" splitType="words" effect="blur" trigger="load" delay={45} textAlign="left"/></Suspense></div><Link className="text-link" to="/booking">{en ? "Find a time" : "Vybrat termín"}<ArrowRight size={15}/></Link></div>
-      <div className="salon-service-grid">{services.slice(0, 8).map((service, i) => <article className="salon-service-card" key={service.id}><div className={`service-art service-art-${i % 4}`}><span>{["✂", "◒", "✳", "〰"][i % 4]}</span></div><div className="service-card-body"><div className="service-card-title"><h3>{en ? service.nameEn : service.nameCs}</h3><span>{money(service.priceCents)}</span></div><p>{en ? service.descEn : service.descCs}</p><div className="service-meta"><span><Clock3 size={14}/>{service.durationMin} {en ? "min" : "min"}</span><Link to={`/booking?service=${service.slug}`}>{en ? "Book" : "Objednat"}<ArrowRight size={14}/></Link></div></div></article>)}</div>
+      <div className="salon-service-grid">{services.slice(0, 8).map((service, i) => <article className="salon-service-card" key={service.id}><div className={`service-art service-art-${i % 4}`}><img src={serviceImages[i % serviceImages.length]} alt="" loading="lazy" /><span aria-hidden="true">{["01", "02", "03", "04"][i % 4]}</span></div><div className="service-card-body"><div className="service-card-title"><h3>{en ? service.nameEn : service.nameCs}</h3><span>{money(service.priceCents)}</span></div><p>{en ? service.descEn : service.descCs}</p><div className="service-meta"><span><Clock3 size={14}/>{service.durationMin} {en ? "min" : "min"}</span><Link to={`/booking?service=${service.slug}`}>{en ? "Book" : "Objednat"}<ArrowRight size={14}/></Link></div></div></article>)}</div>
       {!services.length && <div className="salon-service-grid">{[1,2,3,4].map(n=><div className="salon-service-card skeleton" key={n}/>)}</div>}
       <p className="salon-footnote">{en ? "Prices are indicative and may vary by hair length and product use. We'll confirm the price during your consultation." : "Ceny jsou orientační a mohou se lišit podle délky vlasů a spotřeby materiálu. Přesnou cenu potvrdíme při konzultaci."}</p>
     </div></section>
