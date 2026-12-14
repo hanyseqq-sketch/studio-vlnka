@@ -10,9 +10,11 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const isHome = location.pathname === "/" || location.pathname === "/services";
   const links = [
+    { href: "/#home", text: en ? "Home" : "Úvod" },
     { href: "/#services", text: en ? "Services" : "Služby" },
     { href: "/#pricing", text: en ? "Prices" : "Ceník" },
     { href: "/#about", text: en ? "About" : "O nás" },
+    { href: "/gallery", text: en ? "Gallery" : "Galerie" },
     { href: "/contact", text: en ? "Contact" : "Kontakt" },
   ];
 
@@ -36,7 +38,7 @@ export default function Header() {
             <button type="button" aria-pressed={!en} onClick={() => setLang("cs")}>CS</button>
             <button type="button" aria-pressed={en} onClick={() => setLang("en")}>EN</button>
           </div>
-          <Link to="/booking" className="btn btn-gold btn-sm desk-only">{en ? "Book now" : "Objednat se"}</Link>
+          <Link to="/booking" className="btn btn-gold btn-sm desk-only">{en ? "Reserve your visit" : "Rezervace termínu"}<span aria-hidden="true"> ↗</span></Link>
           <button
             className="menu-toggle"
             type="button"
@@ -54,8 +56,11 @@ export default function Header() {
         <nav id="mobile-site-navigation" className="mobile-nav is-open" aria-label={en ? "Mobile navigation" : "Mobilní navigace"}>
           <div className="container mobile-nav-inner">
             {links.map((link) => <Link key={link.href} to={link.href} onClick={() => setOpen(false)}>{link.text}</Link>)}
-            <Link to="/gallery" onClick={() => setOpen(false)}>{en ? "Inspiration" : "Inspirace"}</Link>
             <Link to="/booking" className="btn btn-gold" onClick={() => setOpen(false)}>{en ? "Book now" : "Objednat se"}</Link>
+            <div className="mobile-language" role="group" aria-label={en ? "Language" : "Jazyk"}>
+              <button type="button" aria-pressed={!en} onClick={() => setLang("cs")}>Čeština</button>
+              <button type="button" aria-pressed={en} onClick={() => setLang("en")}>English</button>
+            </div>
           </div>
         </nav>
       )}

@@ -92,7 +92,7 @@ přes šablonu `design-studio/templates/handoff.md`. Tým se svolává nástroje
 | Playwright – browser | nejde | stažený Chrome je glibc build, prostředí je Alpine/musl |
 | Lighthouse, PageSpeed, DevTools | nejde | vyžadují Chrome; možné až v CI |
 | Docker / Podman | nejde | není dostupný v sandboxu |
-| Three.js | neinstalováno | těžké pro phone-first web, bez konkrétního 3D prvku |
+| Three.js | používá ho homepage | pouze hero pokoj; lazy route chunk, fallback fotografie pro prohlížeč bez WebGL |
 | Lenis | neinstalováno v `main` | jen v neověřené větvi `team/cinematic-wip` |
 | Magic UI / React Bits | neinstalováno | nejsou npm balíčky; pod názvy na npm jsou jiné projekty |
 | Vizuální kontrola screenshotů agentem | nejde | agent nevidí obrázky; screenshoty hodnotí uživatel nebo vizuální model |

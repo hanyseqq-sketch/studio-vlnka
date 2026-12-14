@@ -5192,3 +5192,125 @@ body {
   animation: none;
   translate: none;
 }
+
+/* True WebGL room tour: the single camera turns inside a connected salon shell. */
+.salon-header.is-home {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 80;
+  padding: 18px 0 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.salon-header.is-home .header-inner {
+  width: min(94vw, 1560px);
+  max-width: none;
+  height: 72px;
+  padding: 0 30px;
+  grid-template-columns: minmax(210px, 1fr) auto minmax(210px, 1fr);
+  gap: 20px;
+  border: 1px solid rgba(226, 189, 123, .58);
+  border-radius: 999px;
+  background: rgba(13, 10, 8, .74);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.025), 0 12px 44px rgba(0,0,0,.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.salon-header.is-home .nav-main { gap: clamp(16px, 2.45vw, 42px); }
+.salon-header.is-home .nav-main a { font-family: var(--font-display); font-size: .96rem; letter-spacing: 0; white-space: nowrap; }
+.salon-header.is-home .header-actions { justify-content: end; gap: 12px; }
+.salon-header.is-home .salon-brand .brand-mark { width: 52px; height: 52px; border-right: 1px solid rgba(212,180,115,.58); font-size: 1.8rem; }
+.salon-header.is-home .salon-brand .brand-name { font-family: var(--font-body); font-size: .82rem; letter-spacing: .24em; }
+.salon-header.is-home .salon-brand .brand-sub { font-size: .48rem; letter-spacing: .32em; }
+.salon-header.is-home .switcher { display: none; }
+.salon-header.is-home .btn-sm { min-height: 48px; padding: 10px 24px; border: 1px solid rgba(226,189,123,.74); background: transparent; color: #f0c887; box-shadow: none; font-family: var(--font-display); font-size: .86rem; letter-spacing: 0; text-transform: none; }
+.salon-header.is-home .btn-sm:hover { background: rgba(211,166,99,.13); }
+
+.immersive-scene { background: #080706; }
+.immersive-stage { height: 100svh; min-height: 680px; background: #090706; isolation: isolate; overflow: hidden; }
+.immersive-room-canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; display: block; background: transparent; }
+.immersive-fallback-image { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 53%; opacity: 1; filter: brightness(.58) sepia(.24) saturate(.9) contrast(1.05); }
+.immersive-stage-shade { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(6,5,4,.86) 0%, rgba(6,5,4,.69) 29%, rgba(6,5,4,.22) 56%, rgba(6,5,4,.04) 100%), linear-gradient(180deg,rgba(0,0,0,.36),transparent 25%,transparent 67%,rgba(0,0,0,.55)); }
+.immersive-copy { z-index: 3; pointer-events: auto; }
+.immersive-copy-front { left: clamp(28px, 8.2vw, 138px); bottom: clamp(96px, 15vh, 156px); max-width: min(760px, 56vw); }
+.immersive-title { max-width: 760px; margin-top: 23px; font-size: clamp(4.5rem, 7.6vw, 8.2rem); line-height: .87; letter-spacing: -.063em; }
+.immersive-title i { display: inline-block; color: #d7ad71; }
+.immersive-lead { max-width: 470px; margin-top: 24px; font-size: clamp(1rem, 1.2vw, 1.16rem); line-height: 1.55; }
+.immersive-actions { margin-top: 28px; gap: 26px; }
+.immersive-actions .btn { min-height: 54px; padding: 0 26px; border: 1px solid #d5aa6e; background: rgba(11,8,6,.22); color: #f2c887; font-family: var(--font-display); font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.immersive-actions .btn:hover { background: rgba(211,166,99,.18); }
+.immersive-actions .text-link { gap: 12px; font-size: .88rem; }
+.video-play { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(237,219,192,.65); border-radius: 50%; }
+.immersive-photo-note { margin-top: 16px; max-width: 430px; font-size: .58rem; line-height: 1.45; letter-spacing: .13em; }
+.immersive-scroll-cue { z-index: 4; right: 4.8vw; bottom: 32px; flex-direction: column-reverse; gap: 11px; align-items: center; color: #edcc98; }
+.immersive-scroll-cue > span { display: grid; justify-items: center; gap: 9px; }
+.immersive-scroll-cue > i:last-child { height: 40px; }
+.scroll-mouse { position: relative; display: block; width: 15px; height: 27px; border: 1px solid #e8c68b; border-radius: 10px; }
+.scroll-mouse::after { position: absolute; top: 5px; left: 6px; width: 1px; height: 5px; background: #e8c68b; content: ''; }
+.immersive-progress { z-index: 5; }
+.immersive-copy-right { z-index: 3; right: 9vw; bottom: 18vh; width: min(540px, 42vw); }
+.immersive-copy-right h2 { font-size: clamp(3.2rem, 5.2vw, 6rem); }
+.demo-banner-home { position: fixed; z-index: 79; top: 104px; right: 20px; bottom: auto; left: auto; width: min(390px, calc(100vw - 32px)); padding: 10px 14px; border: 1px solid rgba(220,182,117,.3); border-radius: 12px; background: rgba(14,11,9,.78); text-align: left; backdrop-filter: blur(12px); }
+.demo-banner-home .eyebrow { font-size: .5rem; }
+.demo-banner-home p:last-child { font-size: .64rem; }
+
+@media (max-width: 1040px) and (min-width: 769px) {
+  .salon-header.is-home .header-inner { width: 97vw; padding-inline: 20px; grid-template-columns: auto 1fr auto; gap: 14px; }
+  .salon-header.is-home .nav-main { gap: 14px; }
+  .salon-header.is-home .nav-main a { font-size: .84rem; }
+  .salon-header.is-home .salon-brand .brand-sub { letter-spacing: .18em; }
+  .salon-header.is-home .btn-sm { padding-inline: 15px; }
+}
+
+@media (max-width: 920px) and (min-width: 769px) {
+  .salon-header.is-home .header-inner { grid-template-columns: 1fr auto; }
+  .salon-header.is-home .nav-main { display: none; }
+  .salon-header.is-home .menu-toggle { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(212,180,115,.4); border-radius: 50%; background: rgba(10,8,6,.25); color: var(--ivory); }
+  .salon-header.is-home .mobile-nav { position: fixed; inset: 100px 3vw auto; z-index: 79; max-height: calc(100svh - 116px); overflow-y: auto; border: 1px solid rgba(212,180,115,.22); border-radius: 18px; background: rgba(10,8,6,.98); box-shadow: 0 24px 48px rgba(0,0,0,.45); }
+  .salon-header.is-home .mobile-nav.is-open { display: block; }
+  .salon-header.is-home .mobile-nav-inner { display: grid; gap: 0; padding: 8px 22px 22px; }
+  .salon-header.is-home .mobile-nav-inner > a:not(.btn) { padding: 13px 0; border-bottom: 1px solid rgba(212,180,115,.15); }
+  .salon-header.is-home .mobile-nav-inner > .btn { margin-top: 16px; }
+}
+
+@media (max-width: 768px) {
+  .salon-header.is-home { padding-top: 10px; }
+  .salon-header.is-home .header-inner { width: calc(100vw - 24px); height: 60px; padding: 0 15px; grid-template-columns: 1fr auto; gap: 8px; border-radius: 999px; }
+  .salon-header.is-home .brand-mark { width: 37px; height: 37px; font-size: 1.35rem; }
+  .salon-header.is-home .brand-name { font-size: .72rem; letter-spacing: .16em; }
+  .salon-header.is-home .brand-sub { font-size: .44rem; letter-spacing: .19em; }
+  .salon-header.is-home .menu-toggle { width: 40px; height: 40px; border-radius: 50%; background: rgba(14,10,7,.35); }
+  .immersive-stage { height: 100svh; min-height: 720px; }
+  .immersive-room-canvas { background-position: 54% center; }
+  .immersive-stage-shade { background: linear-gradient(90deg,rgba(6,5,4,.7),rgba(6,5,4,.25) 80%),linear-gradient(180deg,rgba(0,0,0,.3),transparent 23%,rgba(0,0,0,.12) 48%,rgba(0,0,0,.78) 100%); }
+  .immersive-copy-front { right: 24px; bottom: 94px; left: 24px; max-width: none; }
+  .immersive-title { margin-top: 16px; font-size: clamp(3.5rem, 13vw, 5.2rem); line-height: .91; }
+  .immersive-lead { max-width: 420px; margin-top: 16px; font-size: .9rem; }
+  .immersive-actions { flex-wrap: wrap; gap: 14px; margin-top: 19px; }
+  .immersive-actions .btn { min-height: 49px; padding-inline: 19px; font-size: .89rem; }
+  .immersive-actions .text-link { font-size: .75rem; }
+  .video-play { width: 37px; height: 37px; }
+  .immersive-photo-note { margin-top: 12px; font-size: .48rem; }
+  .immersive-scroll-cue { right: 18px; bottom: 17px; font-size: .44rem; }
+  .immersive-scroll-cue > i:last-child { height: 25px; }
+  .immersive-copy-right { right: 24px; bottom: 120px; left: 24px; width: auto; }
+  .immersive-copy-right h2 { font-size: clamp(2.8rem, 10vw, 4rem); }
+  .immersive-copy-right > p:last-child { font-size: .9rem; }
+  .demo-banner-home { top: 80px; right: 10px; width: min(300px, calc(100vw - 20px)); padding: 8px 11px; }
+  .demo-banner-home p:last-child { font-size: .57rem; }
+}
+
+.salon-header.is-home .mobile-language { display: flex; gap: 20px; padding-top: 15px; border-top: 1px solid rgba(212,180,115,.2); }
+.salon-header.is-home .mobile-language button { border: 0; background: transparent; color: rgba(255,251,245,.68); font-size: .75rem; }
+.salon-header.is-home .mobile-language button[aria-pressed="true"] { color: #e6c18a; }
+
+@media (max-width: 420px) {
+  .immersive-copy-front { right: 20px; bottom: 88px; left: 20px; }
+  .immersive-title { font-size: clamp(3.1rem, 12.5vw, 3.8rem); }
+  .immersive-actions { align-items: flex-start; flex-direction: column; }
+  .immersive-scroll-cue { right: 12px; bottom: 13px; }
+}

@@ -5,7 +5,7 @@
 - Produkční základ je větev `main`; pracuje se na lokální větvi `codex/cinematic-homepage`.
 - Nasazení je na Renderu: `https://studio-vlnka-1.onrender.com/`. Změny zůstanou lokální, dokud nebude zvlášť schválen push.
 - Projekt je React 19 + Vite + TypeScript. Homepage je `src/pages/Home.tsx`; sdílená navigace a layout jsou v `src/components/Header.tsx` a `Layout.tsx`.
-- Aktuálně jsou v projektu GSAP 3.15 a ScrollTrigger. Není důvod přidávat Three.js ani další motion knihovnu, pokud CSS 3D + GSAP prokážou přesvědčivý výsledek.
+- GSAP 3.15 + ScrollTrigger řídí připnutí a průběh scrollu. Po upřesnění uživatele („skutečný 3D prostor, ne dvě fotografie“) je pro otočení pevné kamery zvoleno Three.js; samotný pokoj je jedna propojená 3D scéna.
 - Rezervace jsou funkční demo přes `/booking`; služby a stylisté se načítají z API. Je nutné zachovat API, odkazy `/booking?service=…`, přepínač CS/EN, kontakt, galerii a admin.
 - Stávající fotografie jsou licencované ilustrační fotografie z Unsplash, nikoliv skutečný interiér ani výsledky Studio Vlnka. To musí zůstat jasné.
 
@@ -27,19 +27,18 @@
 
 ## Scénická sekvence
 
-### Scéna 01 — vstup do studia (scroll 0–35%)
+### Scéna 01 — vstup do studia (scroll 0–40%)
 
 - Výška jednoho viewportu (`100svh`), hero připnutý ScrollTriggerem přibližně na 220–250 % scrollu.
-- Kamera míří přímo na přední stěnu. Ta vyplní viewport a nese fotografii interiéru, jemnou vinětu, odlesk zrcadla a decentní zlatou linku.
+- Pevná kamera je ve výšce očí, uvnitř jedné místnosti. Úvodní obraz kombinuje kompletní geometrii pokoje s fotografickým fallbackem pro zařízení bez WebGL.
 - Text zůstane v samostatné rovině před fotografií: „Krása začíná u vás“, krátký skutečný popis salonu a primární „Objednat termín“.
 - Navigace zůstane čitelná nad scénou; jazyky a přístup do rezervace budou dostupné také bez animace.
 
-### Scéna 02 — otočení doprava (scroll 35–78%)
+### Scéna 02 — otočení doprava (scroll 40–100%)
 
-- Scéna bude tvořena skutečnými samostatnými 3D rovinami ve sdíleném prostoru, ne kartami ani transformací celé stránky.
-- `.cinematic-stage` nastaví `perspective` a `perspective-origin`; `.cinematic-world` a jednotlivé plochy použijí `transform-style: preserve-3d`.
-- ScrollTrigger připne stage. GSAP bude scrubovat `cameraRig` kolem osy Y z `0deg` přibližně na `-48deg` (směr znaménka se ověří v prohlížeči), s malým posunem Z a rozdílným parallaxem podlahy, odlesku a popředí.
-- Pravá stěna/obrazová rovina se tak otevře do pohledu postupně; obraz a obsah na ní budou součástí scény. Textová a rezervační vrstva zůstane čitelná a nezávislá na rotaci světa.
+- Pokoj je uzavřený 3D shell s podlahou, stropem a čtyřmi stěnami, šesti křesly, zrcadly, pulty, recepcí, mosaznými detaily a světly.
+- Jediná perspektivní kamera zůstává na místě; GSAP/ScrollTrigger při připnutí stage plynule otáčí pouze yaw kamery z 0° na −180°.
+- Pohled postupně přechází z čelní zdi přes pravou stranu místnosti až za návštěvníka. Copy se mění ve stejném průběhu, zatímco stránka ani její karty se neotáčí.
 
 ### Scéna 03 — detail péče a odchod do stránky (scroll 78–100%)
 
@@ -47,21 +46,19 @@
 - Po dokončení otočení se pin uvolní bez skoku a návštěvník pokračuje na běžnou svislou homepage.
 - Zachované bloky po hero: představení salonu, postup návštěvy, skutečné služby/ceny z API, tým, rezervace a společný footer.
 
-## Implementační plán
+## Implementace
 
-1. Vytvořit samostatnou komponentu pro stage, 3D svět, stěny a overlay. Nepřepisovat formulář rezervací ani API.
-2. Pomocí CSS 3D umístit přední a pravou rovinu v jedné prostorové scéně. GSAP/ScrollTrigger bude měnit yaw `cameraRig`, ne rotovat celý DOM dokument.
-3. Pro perspektivu začít s `perspective: 1400px` na desktopu, `perspective: 1100px` na mobilu; hloubku místnosti držet přibližně na 42–52 % šířky viewportu. Čísla doladit screenshoty a reálným scroll testem.
-4. Animovat hlavně `transform` a `opacity`. Žádný kontinuální blur, těžký film grain ani smyčkové video. Fotografie načíst jako WebP, hero s vysokou prioritou, další scéna odloženě.
-5. Použít CSS vrstvy pro stíny a zlato místo těžkých filtrů; žádné horizontal overflow.
-6. Mobile-first adaptace: kratší připnutí, yaw přibližně 30–38°, kratší text, CTA ve snadném dosahu palce, přímá čitelná kompozice. Když není dost výkonu, přejít na dvě vrstvy s cross-fade/parallaxem.
-7. Při `prefers-reduced-motion: reduce` vypnout pin, yaw, parallax a vstupní pohyby; obě scény zobrazit ve statickém toku s plně dostupnými odkazy.
-8. Nepřidávat Three.js: plochy jsou fotografické roviny a efekt je řízený jedinou osou, takže CSS 3D je lehčí a snadněji dostupné.
+1. `src/components/ImmersiveSalonScene.tsx` vytváří pokoj a canvas WebGL; HTML overlay obsahuje skutečné odkazy, text a CTA.
+2. Three.js vykresluje geometrii. ScrollTrigger připne jedinou hero stage na 320% scrollu a GSAP zapisuje yaw kamery, ne rotaci DOM.
+3. Na mobilu se stejná kamera drží na místě a používá nižší pixel ratio; `IntersectionObserver` pozastaví kreslení po odchodu scény z viewportu.
+4. Prohlížeč bez WebGL dostane licencovanou hero fotografii; `prefers-reduced-motion` vypne pin a kamerový pohyb a zpřístupní statický obsah.
+5. Zatím jde o prostorový koncept z procedurální geometrie. Uživatel slíbil dodat fotografie skutečného interiéru; až dorazí, použijí se jako materiály/obrazová výplň zdí a doladí perspektiva. Screenshot návrhu se nepoužije jako texturovaná bitmapa.
+6. Route homepage je lazy-loaded, aby Three.js nebylo požadavkem pro booking, kontakt ani ostatní stránky. Rezervace a API se tím nemění.
 
 ## Kontrola před schválením
 
 - Desktop: 1440×900 a 1920×1080; mobil: 390×844 a 360×800; tablet: 768×1024.
-- Ověřit start čelem, plynulý pohyb doprava a čitelný vstup pravé scény; scroll zpět musí vracet kameru bez záblesků či skoků.
+- Ověřit start čelem, plynulé otočení kamery doprava až za návštěvníka a návrat při scrollu zpět.
 - Vyzkoušet kolečko, trackpad, dotyk, klávesnici, jazyk CS/EN, odkazy do služeb a rezervace.
 - Zkontrolovat `prefers-reduced-motion`, pomalejší mobil, chybějící API, načtení obrázků, horizontální přetečení, konzoli a síť.
 - Požadované automatické ověření: `npm run build`, `npm test`, `npm run test:e2e` na funkčním prohlížeči; screenshoty skutečně renderované stránky v uvedených rozlišeních.
@@ -69,21 +66,23 @@
 
 ## Výsledek implementace
 
-Implementace je hotová na lokální větvi `codex/cinematic-homepage`, založené z `main`. `origin/team/cinematic-wip` nemá společný merge-base s `main` a maže produkční backend, admin, testy i média, proto se z ní nic nepřebíralo. Rezervace, API, jazyk CS/EN, galerie, kontakt, admin i footer zůstaly součástí projektu.
+Aktualizace 2026-12-14: nová homepage úprava je rozpracovaná na lokální větvi `codex/cinematic-homepage`, založené z `main`. `origin/team/cinematic-wip` nemá společný merge-base s `main` a maže produkční backend, admin, testy i média, proto se z ní nic nepřebíralo. Rezervace, API, jazyk CS/EN, galerie, kontakt, admin i footer zůstávají zachované.
 
-- Nová komponenta `src/components/ImmersiveSalonScene.tsx` staví přední a boční fotografické roviny v CSS 3D (`perspective`, `preserve-3d`). GSAP/ScrollTrigger připíná scénu na 220 % desktopového a 150 % mobilního scrollu; yaw postupuje na 56° / 38° a odkrývá pravou scénu.
+- `src/components/ImmersiveSalonScene.tsx` staví propojený 3D interiér z geometrií; Three.js kreslí scénu a ScrollTrigger připíná stage na 320% scrollu. Kamera zůstává ve středu místnosti a její yaw se mění o 180°.
 - `.page-shell-home` nemá transformační přechod stránky, protože ten by vytvořil containing block a rozbil fixed pin. Přímé měření Chromiem potvrdilo, že při scrollY 400 a 900 zůstává připnutá scéna na horním okraji viewportu.
-- Ilustrační demo upozornění zůstává viditelné pod navigací. Logo je typografický SV wordmark inspirovaný dodaným obrázkem; není použit screenshot generátoru jako bitmapa.
+- Ilustrační demo upozornění zůstává viditelné v malé informační kartě. Logo je typografický SV wordmark inspirovaný dodaným obrázkem; není použit screenshot jako bitmapa.
 - Služby, ceny, délky a stylisté se dál načítají ze stávajícího API. Každá nová ilustrační fotografie je uvedena v manifestu; pravá scéna se načítá hned, aby se při otočení neobjevila černá plocha.
-- Pro `prefers-reduced-motion` se pin i otočení vypnou a druhá scéna je dostupná jako statický obsah. Mobil používá kratší pin, menší yaw a vlastní kompozici.
+- Pro `prefers-reduced-motion` se pin i otočení vypnou a alternativní statický obsah zůstane dostupný. Mobil používá vlastní kompozici a nižší pixel ratio.
 
 ## Ověření hotové verze
 
-- `npm run build`: prošel (TypeScript + Vite).
+- `npm run build`: prošel (TypeScript + Vite). Three.js je samostatný chunk (527 kB minified / 130 kB gzip); Vite ponechává velikostní upozornění pro tento chunk.
 - `npm test`: 9/9 testů prošlo.
-- Playwright: kompletní sada 36/36 prošla v rozlišeních 1920×1080, 1440×900, 768×1024 a 390×844; ověřila homepage, cesty do rezervace, formulář bez odeslání, navigaci, obrázky, přetékání a reduced-motion. Po opravě pinningového konfliktu znovu prošly desktopové i mobilní scroll testy.
-- Screenshotové artefakty jsou v ignorované složce `test-results/screenshots/`. Finální hero a scroll snímky se znovu pořizují po opravě pinningu.
-- Chrome DevTools MCP není v tomto Buddy chatu připojený. Konzole, síťové chyby, rozbitá média a viewporty byly kontrolovány přes existující Playwright konfiguraci; samostatný DevTools audit/Lighthouse nebyl proveden.
+- Aktualizovaný smoke „home shows the hero…“ prošel na desktopu 1920, laptopu 1440, tabletu 768 a mobilu 390 (mobilní běh se opakoval samostatně po dočasném odmítnutí spojení s test serverem).
+- Visual capture celé homepage na desktopu 1920 prošel; test zaznamenal čistou konzoli, stránku i síť. Booking formulář bez submitu prošel na desktopu i mobilu. Manuální kontrola ověřila český H1, CTA `/booking`, 0 px overflow a 0 rozbitých obrázků.
+- Vlastní responzivní kontrola navigace na 769, 900, 920 a 1024 px: 0 px overflow; menu se otevře při 769–920 px, desktopová navigace je aktivní při 1024 px.
+- Aktuální screenshoty jsou dočasně v `/tmp/studio-vlnka-home-desktop-cs.png`, `/tmp/studio-vlnka-home-turn-desktop.png` a `/tmp/studio-vlnka-after-mobile-cs.png`.
+- Testovací Chromium v tomto hostu nepovoluje WebGL kontext; v tomto prostředí proto nelze vizuálně potvrdit skutečný render ani 180° otočení kamery. Kód poskytuje foto fallback, a testovací Chrome už nemá WebGL console chyby. Úplná sada 36 E2E testů nebyla znovu spuštěna po opravách; výše uvedené targeted smoke/visual/booking testy prošly. Samostatný DevTools audit/Lighthouse nebyl proveden.
 - Sqrap veřejný katalog funguje; API požadavek s dodaným klíčem vrátil HTTP 401. Není tvrzeno, že Figma, Magic UI nebo React Bits byly použity; nepřinesly zde přidanou hodnotu.
 - Větev zůstává lokální a nic nebylo posláno na GitHub ani nasazeno do Renderu.
 

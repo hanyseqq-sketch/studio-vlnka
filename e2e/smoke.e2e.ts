@@ -10,7 +10,7 @@ test("home shows the hero, navigation and working call to action", async ({ page
   await page.goto("/");
 
   await expect(page.locator("h1").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: /Objednat se|Book an appointment/ }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Objednat se|Objednat termín|Rezervovat termín|Rezervace termínu|Book an appointment|Reserve your visit/ }).first()).toBeVisible();
   await expect(page.locator("main img").first()).toBeVisible();
 
   expect(errors).toEqual([]);
