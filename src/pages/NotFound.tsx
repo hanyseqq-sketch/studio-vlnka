@@ -1,30 +1,23 @@
-import { Link } from "react-router-dom";
-import { ArrowLeft, Compass } from "lucide-react";
 import { useI18n } from "../lib/i18n";
 import { usePageMeta } from "../lib/seo";
+import { Link } from "react-router-dom";
 
 export default function NotFound() {
-  const { t } = useI18n();
-  usePageMeta("404 — Primavera Hostel");
+  const { lang } = useI18n();
+  const en = lang === "en";
+  usePageMeta(
+    en ? "Studio Vlnka — Page not found" : "Studio Vlnka – Stránka nenalezena"
+  );
 
   return (
-    <div className="container">
-      <div className="state state-tall">
-        <div className="state-icon">
-          <Compass size={26} />
-        </div>
-        <span className="eyebrow">404</span>
-        <h1 className="display">{t("notfound.title")}</h1>
-        <p>{t("notfound.text")}</p>
-        <div className="flex gap-2 wrap" style={{ justifyContent: "center" }}>
-          <Link to="/" className="btn btn-olive">
-            <ArrowLeft size={16} /> {t("notfound.home")}
-          </Link>
-          <Link to="/rooms" className="btn btn-ghost">
-            {t("common.viewRooms")}
-          </Link>
+    <section className="page-hero section-charcoal">
+      <div className="container">
+        <div className="page-hero-content">
+          <h1 className="display">{en ? "Nothing here." : "Tady nic není."}</h1>
+          <p>{en ? "The page may have moved, or the link is broken." : "Stránka možná změnila adresu, nebo je odkaz neplatný."}</p>
+          <Link to="/" className="btn btn-gold">{en ? "Back home" : "Zpět na úvod"}</Link>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

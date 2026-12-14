@@ -1,7 +1,71 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { Image, Grid, MoreHorizontal, X } from "lucide-react";
+import { api } from "../lib/api";
 import { useI18n } from "../lib/i18n";
 import { usePageMeta } from "../lib/seo";
+import type { Service } from "../lib/types";
 
-const looks=[{cs:"Měděný lesk",en:"Copper glow",type:"look-copper",noteCs:"Teplé odlesky, jemné vrstvy",noteEn:"Warm tones, soft layers"},{cs:"Písková blond",en:"Sandy blonde",type:"look-sand",noteCs:"Přirozený přechod od kořínků",noteEn:"Natural root blend"},{cs:"Tichá růžová",en:"Quiet rose",type:"look-rose",noteCs:"Jemný tón a zdravý lesk",noteEn:"Soft tint and healthy shine"},{cs:"Kaštanové vlny",en:"Chestnut waves",type:"look-chestnut",noteCs:"Pohyb, který drží tvar",noteEn:"Movement with lasting shape"}];
-export default function Gallery(){const {lang}=useI18n();const en=lang==="en";usePageMeta(en?"Inspiration — Studio Vlnka":"Inspirace — Studio Vlnka");return <><section className="salon-look-hero"><div className="container"><p className="eyebrow">{en?"Colour notes":"Barevné poznámky"}</p><h1 className="display">{en?<>A little <i>inspiration.</i></>:<>Malá dávka <i>inspirace.</i></>}</h1><p className="lead">{en?"Bring us a reference, a feeling or just a question. We'll find a look that works for you and your everyday life.":"Přineste fotku, náladu nebo jen otázku. Společně najdeme styl, který bude fungovat vám i vašemu běžnému dni."}</p></div></section><section className="section"><div className="container look-grid">{looks.map((look,i)=><article className="look-card" key={look.type}><div className={`look-art ${look.type}`}><span className="look-swatch"/><span className="look-number">0{i+1}</span><Sparkles className="look-spark" size={20}/></div><div><p className="eyebrow">{en?"Colour & shape":"Barva a tvar"}</p><h2 className="display">{en?look.en:look.cs}</h2><p>{en?look.noteEn:look.noteCs}</p></div></article>)}</div><div className="container look-note"><span>{en?"Moodboards, not client photos":"Náladové ukázky, ne fotografie klientek"}</span><p>{en?"These colour studies are illustrative concepts, not photographs of real clients. Your stylist will help adapt a reference to your hair.":"Barevné studie jsou ilustrační návrhy, nikoli fotografie skutečných klientek. Kadeřník vám pomůže přizpůsobit inspiraci vašim vlasům."}</p><Link className="btn btn-olive" to="/booking">{en?"Talk it through":"Probrat svůj nápad"}<ArrowRight size={16}/></Link></div></section></>}
+export default function Gallery() {
+  const { lang } = useI18n();
+  const en = lang === "en";
+  usePageMeta(
+    en ? "Studio Vlnka — Gallery" : "Studio Vlnka – Galerie"
+  );
+
+  return (
+    <section className="section section-charcoal" id="gallery">
+      <div className="container">
+        <div className="section-head">
+          <p className="eyebrow">{en ? "Our work" : "Naše práce"}</p>
+          <h2 className="display">{en ? "Gallery" : "Galerie"}</h2>
+        </div>
+
+        <div className="gallery-grid">
+          {/* Sample gallery items - would be populated from API in production */}
+          <div className="gallery-item">
+            <img
+              src="/images/gallery-1.jpg"
+              alt={en ? "Premium salon interior" : "Premium salónový interiér"}
+            />
+            <div className="gallery-item-caption">{en ? "Interior" : "Interiér"}</div>
+          </div>
+          <div className="gallery-item">
+            <img
+              src="/images/gallery-2.jpg"
+              alt={en ? "Hair styling station" : "Vlasové stylovací stanice"}
+            />
+            <div className="gallery-item-caption">{en ? "Styling station" : "Stanice pro stylování"}</div>
+          </div>
+          <div className="gallery-item">
+            <img
+              src="/images/gallery-3.jpg"
+              alt={en ? "Hair color samples" : "Vzorky barvy na vlasy"}
+            />
+            <div className="gallery-item-caption">{en ? "Color samples" : "Vzorky barvy"}</div>
+          </div>
+          <div className="gallery-item">
+            <img
+              src="/images/gallery-4.jpg"
+              alt={en ? "Stylist working" : "Kadeřník v práci"}
+            />
+            <div className="gallery-item-caption">{en ? "Stylist at work" : "Kadeřník v práci"}</div>
+          </div>
+          <div className="gallery-item">
+            <img
+              src="/images/gallery-5.jpg"
+              alt={en ? "Beautiful haircut result" : "Výsledek střihu"}
+            />
+            <div className="gallery-item-caption">{en ? "Haircut result" : "Výsledek střihu"}</div>
+          </div>
+          <div className="gallery-item">
+            <img
+              src="/images/gallery-6.jpg"
+              alt={en ? "Salon ambience" : "Atmosféra salonu"}
+            />
+            <div className="gallery-item-caption">{en ? "Ambience" : "Atmosféra"}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,18 +1,32 @@
-import { Outlet } from "react-router-dom";
-import Header from "./Header";
-import Footer from "./Footer";
+import { cn } from "@/lib/utils";
+import { Children, ReactNode } from "react";
 
-import { useScrollReveal } from "../lib/hooks";
-
-export default function Layout() {
-  const revealRoot = useScrollReveal<HTMLElement>();
+export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <>
-      <Header />
-      <main id="main" ref={revealRoot}>
-        <Outlet />
-      </main>
-      <Footer />
-    </>
+    <main className="main">
+      <header className="site-header" aria-label="Main header">
+        <div className="header-inner">
+          <a href="/" className="brand">
+            <span className="brand-name">Studio Vlnka</span>
+            <span className="brand-sub">Premium Barber Shop</span>
+          </a>
+
+          <nav className="nav-main" aria-label="Main navigation">
+            <a href="#services" className="nav-link">Services</a>
+            <a href="#team" className="nav-link">Team</a>
+            <a href="#booking" className="nav-link">Booking</a>
+          </nav>
+
+          <div className="header-actions">
+            <button className="switcher" aria-label="Switch language">
+              <button aria-pressed={false}>CS</button>
+              <button aria-pressed={true}>EN</button>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className="container">{children}</div>
+    </main>
   );
 }

@@ -2,7 +2,8 @@
 import { cn } from '@/lib/utils';
 import {
   AnimatePresence,
-  motion
+  motion,
+  useReducedMotion,
 } from 'motion/react';
 import type {
   TargetAndTransition,
@@ -225,6 +226,7 @@ export function TextEffect({
   style,
 }: TextEffectProps) {
   const segments = splitText(children, per);
+  const shouldReduceMotion = useReducedMotion();
   const MotionTag = motion[as as keyof typeof motion] as typeof motion.div;
 
   const baseVariants = preset
@@ -268,9 +270,9 @@ export function TextEffect({
     <AnimatePresence mode='popLayout'>
       {trigger && (
         <MotionTag
-          initial='hidden'
           animate='visible'
-          exit='exit'
+          exit={shouldReduceMotion ? undefined : 'exit'}
+          initial={shouldReduceMotion ? false : 'hidden'}
           variants={computedVariants.container}
           className={className}
           onAnimationComplete={onAnimationComplete}

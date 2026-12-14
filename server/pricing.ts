@@ -1,3 +1,5 @@
+import { randomBytes } from "node:crypto";
+
 export class AppError extends Error {
   status: number;
   code: string;
@@ -239,11 +241,8 @@ export function daysBetween(from: string, to: string): number {
   return Math.round((b.getTime() - a.getTime()) / 86_400_000);
 }
 
-export function makeAppointmentCode(random: () => number = Math.random): string {
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let out = "";
-  for (let i = 0; i < 4; i += 1) out += alphabet[Math.floor(random() * alphabet.length)];
-  return `VLN-${out}`;
+export function makeAppointmentCode(): string {
+  return `VLN-${randomBytes(8).toString("hex").toUpperCase()}`;
 }
 
 export function buildSlots(input: {

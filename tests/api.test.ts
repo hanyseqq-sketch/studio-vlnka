@@ -1,465 +1,206 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import request from "supertest";
 import type { Express } from "express";
 import { createApp } from "../server/app.js";
 import { openDb, type Db } from "../server/db.js";
 import { addDaysISO, todayISO } from "../server/pricing.js";
 
+const originalEnv = {
+  nodeEnv: process.env.NODE_ENV,
+  adminEmail: process.env.ADMIN_EMAIL,
+  adminPassword: process.env.ADMIN_PASSWORD,
+  cookieSecure: process.env.COOKIE_SECURE,
+  trustProxy: process.env.TRUST_PROXY,
+  allowedOrigin: process.env.ALLOWED_ORIGIN,
+};
+
+// Every test uses a memory-only database and throwaway credentials.
 process.env.NODE_ENV = "test";
-process.env.ADMIN_EMAIL = "admin@primaverahostel.test";
-const testAdminPassword = `test-admin-${process.pid}-${Date.now()}`;
-const testManagerPassword = `test-manager-${process.pid}-${Date.now()}`;
-process.env.ADMIN_PASSWORD = testAdminPassword;
+process.env.ADMIN_EMAIL = "owner@studio-vlnka.test";
+process.env.ADMIN_PASSWORD = "test-only-owner-password-4821";
+delete process.env.COOKIE_SECURE;
+delete process.env.TRUST_PROXY;
+delete process.env.ALLOWED_ORIGIN;
 
 let app: Express;
 let db: Db;
-let agent: ReturnType<typeof request.agent>;
-let csrf = "";
-let roomSlug = "";
-let reservationCode = "";
+let adminAgent: ReturnType<typeof request.agent>;
+let csrfToken = "";
 
-const checkIn = addDaysISO(todayISO(), 30);
-const checkOut = addDaysISO(todayISO(), 33);
-
-function bookingBody(overrides: Record<string, unknown> = {}) {
-  return {
-    idempotencyKey: `test-${Math.random().toString(36).slice(2, 12)}`,
-    roomSlug,
-    checkIn,
-    checkOut,
-    adults: 2,
-    children: 0,
-    rooms: 1,
-    firstName: "Jana",
-    lastName: "Nováková",
-    email: "jana@example.com",
-    phone: "+420 777 123 456",
-    notes: "",
-    consent: true,
-    ...overrides,
-  };
-}
-
-beforeAll(async () => {
+beforeAll(() => {
   db = openDb(":memory:");
   ({ app } = createApp({ db, serveStatic: false }));
-  agent = request.agent(app);
-  const rooms = await request(app).get("/api/rooms");
-  roomSlug = rooms.body.rooms[0].slug;
+  adminAgent = request.agent(app);
 });
 
-describe("public API", () => {
-  it("reports health and settings", async () => {
+afterAll(() => {
+  db?.close();
+  if (originalEnv.nodeEnv === undefined) delete process.env.NODE_ENV;
+  else process.env.NODE_ENV = originalEnv.nodeEnv;
+  if (originalEnv.adminEmail === undefined) delete process.env.ADMIN_EMAIL;
+  else process.env.ADMIN_EMAIL = originalEnv.adminEmail;
+  if (originalEnv.adminPassword === undefined) delete process.env.ADMIN_PASSWORD;
+  else process.env.ADMIN_PASSWORD = originalEnv.adminPassword;
+  if (originalEnv.cookieSecure === undefined) delete process.env.COOKIE_SECURE;
+  else process.env.COOKIE_SECURE = originalEnv.cookieSecure;
+  if (originalEnv.trustProxy === undefined) delete process.env.TRUST_PROXY;
+  else process.env.TRUST_PROXY = originalEnv.trustProxy;
+  if (originalEnv.allowedOrigin === undefined) delete process.env.ALLOWED_ORIGIN;
+  else process.env.ALLOWED_ORIGIN = originalEnv.allowedOrigin;
+});
+
+describe("public salon API", () => {
+  it("serves health, settings, services and stylists", async () => {
     const health = await request(app).get("/api/health");
     expect(health.status).toBe(200);
-    expect(health.body.mode).toBe("demo");
+    expect(health.body).toMatchObject({ ok: true, mode: "demo" });
 
     const settings = await request(app).get("/api/settings");
     expect(settings.status).toBe(200);
     expect(settings.body.bookingMode).toBe("demo");
-    expect(settings.body.currencyRateCzk).toBeGreaterThan(0);
+
+    const services = await request(app).get("/api/services");
+    expect(services.status).toBe(200);
+    expect(services.body.some((service: { slug: string }) => service.slug === "dansky-strih")).toBe(true);
+
+    const stylists = await request(app).get("/api/stylists");
+    expect(stylists.status).toBe(200);
+    expect(stylists.body.some((stylist: { slug: string }) => stylist.slug === "klara")).toBe(true);
   });
 
-  it("lists rooms and a single room", async () => {
-    const list = await request(app).get("/api/rooms");
-    expect(list.status).toBe(200);
-    expect(list.body.rooms.length).toBeGreaterThanOrEqual(6);
-
-    const detail = await request(app).get(`/api/rooms/${roomSlug}`);
-    expect(detail.status).toBe(200);
-    expect(detail.body.room.slug).toBe(roomSlug);
-
-    const missing = await request(app).get("/api/rooms/neexistuje");
-    expect(missing.status).toBe(404);
-    expect(missing.body.error).toBe("ROOM_NOT_FOUND");
-  });
-
-  it("rejects reversed dates and impossible parties", async () => {
-    const reversed = await request(app).get(
-      `/api/availability?check_in=${checkOut}&check_out=${checkIn}&adults=2&children=0&rooms=1`
-    );
-    expect(reversed.status).toBe(400);
-    expect(reversed.body.error).toBe("INVALID_RANGE");
-
-    const past = await request(app).get(
-      "/api/availability?check_in=2020-01-01&check_out=2020-01-03&adults=2&children=0&rooms=1"
-    );
-    expect(past.status).toBe(400);
-    expect(past.body.error).toBe("DATE_IN_PAST");
-
-    const party = await request(app).get(
-      `/api/availability?check_in=${checkIn}&check_out=${checkOut}&adults=13&children=0&rooms=1`
-    );
-    expect(party.status).toBe(400);
-    expect(["VALIDATION_ERROR", "INVALID_ADULTS", "PARTY_TOO_LARGE"]).toContain(
-      party.body.error
-    );
-  });
-
-  it("returns availability and a quote", async () => {
+  it("returns salon availability and validates the requested service", async () => {
+    const from = addDaysISO(todayISO(), 1);
     const availability = await request(app).get(
-      `/api/availability?check_in=${checkIn}&check_out=${checkOut}&adults=2&children=0&rooms=1`
+      `/api/availability?service=dansky-strih&from=${from}&days=7`
     );
     expect(availability.status).toBe(200);
-    expect(availability.body.nights).toBe(3);
-    const room = availability.body.rooms.find((entry: { room: { slug: string } }) => entry.room.slug === roomSlug);
-    expect(room.available).toBe(true);
-    expect(room.quote.totalCents).toBeGreaterThan(0);
+    expect(availability.body.service.slug).toBe("dansky-strih");
+    expect(availability.body.days).toHaveLength(7);
 
-    const quote = await request(app).get(
-      `/api/quote?room=${roomSlug}&check_in=${checkIn}&check_out=${checkOut}&adults=2&children=0&rooms=1`
+    const missing = await request(app).get(
+      `/api/availability?service=neexistujici&from=${from}&days=1`
     );
-    expect(quote.status).toBe(200);
-    expect(quote.body.quote.nights).toBe(3);
-    expect(quote.body.quote.totalCents).toBe(quote.body.quote.accommodationCents + quote.body.quote.cleaningCents + quote.body.quote.cityTaxCents - quote.body.quote.discountCents);
-  });
-
-  it("creates a pending demo reservation and is idempotent", async () => {
-    const body = bookingBody();
-    const created = await request(app).post("/api/reservations").send(body);
-    expect(created.status).toBe(201);
-    expect(created.body.duplicate).toBe(false);
-    expect(created.body.reservation.status).toBe("pending");
-    expect(created.body.reservation.demo).toBe(true);
-    expect(created.body.reservation.paymentTaken).toBe(false);
-    expect(created.body.reservation.code).toMatch(/^PH-/);
-
-    reservationCode = created.body.reservation.code;
-
-    const duplicate = await request(app).post("/api/reservations").send(body);
-    expect(duplicate.status).toBe(200);
-    expect(duplicate.body.duplicate).toBe(true);
-    expect(duplicate.body.reservation.code).toBe(reservationCode);
-
-    const detail = await request(app).get(`/api/reservations/${reservationCode}`);
-    expect(detail.status).toBe(200);
-    expect(detail.body.reservation.code).toBe(reservationCode);
-  });
-
-  it("validates the booking payload", async () => {
-    const invalid = await request(app)
-      .post("/api/reservations")
-      .send(bookingBody({ consent: false, email: "neni-email" }));
-    expect(invalid.status).toBe(400);
-    expect(invalid.body.error).toBe("VALIDATION_ERROR");
-
-    const missing = await request(app).get("/api/reservations/PH-NEEXIST");
     expect(missing.status).toBe(404);
+    expect(missing.body.error).toBe("SERVICE_NOT_FOUND");
   });
 
-  it("prevents overbooking the last units", async () => {
-    const body = bookingBody({
-      roomSlug: "terakotovy-dvouluzkovy",
-      rooms: 4,
-      adults: 2,
-      idempotencyKey: `bulk-${Date.now()}`,
-    });
-    const first = await request(app).post("/api/reservations").send(body);
-    expect(first.status).toBe(201);
-
-    const second = await request(app)
-      .post("/api/reservations")
-      .send(
-        bookingBody({
-          roomSlug: "terakotovy-dvouluzkovy",
-          rooms: 1,
-          idempotencyKey: `second-${Date.now()}`,
-        })
-      );
-    expect(second.status).toBe(409);
-    expect(second.body.error).toBe("NOT_AVAILABLE");
-
-    const quote = await request(app).get(
-      `/api/quote?room=terakotovy-dvouluzkovy&check_in=${checkIn}&check_out=${checkOut}&adults=2&children=0&rooms=1`
+  it("creates a salon appointment and lets its owner look it up without contact data", async () => {
+    const from = addDaysISO(todayISO(), 1);
+    const availability = await request(app).get(
+      `/api/availability?service=dansky-strih&from=${from}&days=14`
     );
-    expect(quote.status).toBe(409);
+    const day = availability.body.days.find(
+      (candidate: { slots: Array<{ time: string }> }) => candidate.slots.length > 0
+    );
+    expect(day).toBeTruthy();
+    const slot = day.slots[0];
+    const stylistSlug = slot.stylistSlugs[0];
+    const booking = {
+      idempotencyKey: "test-appointment-key-0001",
+      serviceSlug: "dansky-strih",
+      stylistSlug,
+      date: day.date,
+      time: slot.time,
+      firstName: "Testovací",
+      lastName: "Klient",
+      email: "test-client@studio-vlnka.test",
+      phone: "+420700000000",
+      notes: "Soukromá poznámka testu",
+      consent: true,
+    };
+
+    const created = await request(app).post("/api/appointments").send(booking);
+    expect(created.status).toBe(201);
+    expect(created.body.appointment.code).toMatch(/^VLN-[A-F0-9]{16}$/);
+    expect(created.body.appointment.email).toBe(booking.email);
+
+    for (const lookup of [
+      request(app).get(`/api/appointments/${created.body.appointment.code}`),
+      request(app).post("/api/appointments/lookup").send({ code: created.body.appointment.code }),
+    ]) {
+      const response = await lookup;
+      expect(response.status).toBe(200);
+      expect(response.body.appointment).toMatchObject({
+        code: created.body.appointment.code,
+        date: day.date,
+        time: slot.time,
+        serviceSlug: "dansky-strih",
+      });
+      expect(response.body.appointment).toMatchObject({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        notes: "",
+      });
+    }
   });
 
-  it("stores contact messages and newsletter signups", async () => {
-    const message = await request(app).post("/api/messages").send({
-      name: "Petr",
-      email: "petr@example.com",
-      subject: "Dotaz na pobyt",
-      message: "Dobrý den, je možné přijet s kolem?",
-      consent: true,
-      website: "",
-    });
-    expect(message.status).toBe(201);
-
-    const invalid = await request(app).post("/api/messages").send({
-      name: "Petr",
-      email: "petr@example.com",
-      subject: "X",
-      message: "krátké",
-      consent: true,
-    });
-    expect(invalid.status).toBe(400);
-
-    const first = await request(app)
-      .post("/api/newsletter")
-      .send({ email: "petr@example.com", consent: true });
-    expect(first.status).toBe(201);
-    expect(first.body.alreadySubscribed).toBe(false);
-
-    const second = await request(app)
-      .post("/api/newsletter")
-      .send({ email: "petr@example.com", consent: true });
-    expect(second.status).toBe(200);
-    expect(second.body.alreadySubscribed).toBe(true);
+  it("limits public appointment-code guesses outside the test bypass", async () => {
+    const previousNodeEnv = process.env.NODE_ENV;
+    try {
+      process.env.NODE_ENV = "production";
+      for (let attempt = 0; attempt < 8; attempt += 1) {
+        const response = await request(app).get(`/api/appointments/VLN-UNKNOWN${attempt}`);
+        expect(response.status).toBe(404);
+      }
+      const limited = await request(app).post("/api/appointments/lookup").send({ code: "VLN-UNKNOWN" });
+      expect(limited.status).toBe(429);
+      expect(limited.body.error).toBe("RATE_LIMITED");
+    } finally {
+      if (previousNodeEnv === undefined) delete process.env.NODE_ENV;
+      else process.env.NODE_ENV = previousNodeEnv;
+    }
   });
 });
 
-describe("admin API", () => {
-  it("rejects wrong credentials and accepts the demo admin", async () => {
-    const wrong = await request(app)
-      .post("/api/admin/login")
-      .send({ email: "admin@primaverahostel.test", password: "wrong-password" });
-    expect(wrong.status).toBe(401);
-    expect(wrong.body.error).toBe("INVALID_CREDENTIALS");
-
-    const login = await agent
-      .post("/api/admin/login")
-      .send({ email: "admin@primaverahostel.test", password: testAdminPassword });
+describe("admin authorization", () => {
+  it("allows admins to manage users and denies managers access to every user-management route", async () => {
+    const login = await adminAgent.post("/api/admin/login").send({
+      email: "owner@studio-vlnka.test",
+      password: "test-only-owner-password-4821",
+    });
     expect(login.status).toBe(200);
-    expect(login.body.user.role).toBe("admin");
-    csrf = login.body.csrf;
+    csrfToken = login.body.csrf;
 
-    const me = await agent.get("/api/admin/me");
-    expect(me.status).toBe(200);
-    expect(me.body.user.email).toBe("admin@primaverahostel.test");
-  });
-
-  it("requires a CSRF token for mutations", async () => {
-    const blocked = await agent
-      .put("/api/admin/settings")
-      .send({ contact_email: "blocked@example.com" });
-    expect(blocked.status).toBe(403);
-    expect(blocked.body.error).toBe("CSRF_FAILED");
-
-    const allowed = await agent
-      .put("/api/admin/settings")
-      .set("x-csrf-token", csrf)
-      .send({ contact_email: "info@primaverahostel.demo" });
-    expect(allowed.status).toBe(200);
-    expect(allowed.body.settings.contactEmail).toBe("info@primaverahostel.demo");
-  });
-
-  it("returns dashboard stats and reservations", async () => {
-    const stats = await agent.get("/api/admin/stats");
-    expect(stats.status).toBe(200);
-    expect(stats.body.totals.total).toBeGreaterThan(0);
-    expect(stats.body.totals.pending).toBeGreaterThan(0);
-    expect(stats.body.demo).toBe(true);
-
-    const list = await agent.get("/api/admin/reservations?status=pending");
-    expect(list.status).toBe(200);
-    expect(list.body.reservations.length).toBeGreaterThan(0);
-    expect(list.body.reservations[0].email).toBeTruthy();
-
-    const search = await agent.get("/api/admin/reservations?q=jana");
-    expect(search.status).toBe(200);
-    expect(search.body.reservations.length).toBeGreaterThan(0);
-  });
-
-  it("changes reservation status and blocks dates", async () => {
-    const list = await agent.get("/api/admin/reservations");
-    const target = list.body.reservations.find(
-      (row: { code: string }) => row.code === reservationCode
-    );
-    expect(target).toBeTruthy();
-
-    const confirmed = await agent
-      .patch(`/api/admin/reservations/${target.id}`)
-      .set("x-csrf-token", csrf)
-      .send({ status: "confirmed" });
-    expect(confirmed.status).toBe(200);
-    expect(confirmed.body.reservation.status).toBe("confirmed");
-
-    const roomList = await agent.get("/api/admin/rooms");
-    const room = roomList.body.rooms[0];
-    const startDate = addDaysISO(todayISO(), 60);
-    const block = await agent
-      .post("/api/admin/availability")
-      .set("x-csrf-token", csrf)
-      .send({ roomId: room.id, startDate, endDate: addDaysISO(startDate, 2), reason: "Malování" });
-    expect(block.status).toBe(201);
-    expect(block.body.id).toBeGreaterThan(0);
-
-    const availability = await agent.get(
-      `/api/admin/availability?from=${startDate}&to=${addDaysISO(startDate, 3)}`
-    );
-    expect(availability.status).toBe(200);
-    expect(availability.body.blocks.some((row: { reason: string }) => row.reason === "Malování")).toBe(true);
-
-    const removed = await agent
-      .delete(`/api/admin/availability/${block.body.id}`)
-      .set("x-csrf-token", csrf);
-    expect(removed.status).toBe(200);
-
-    const overlapping = await agent
-      .post("/api/admin/availability")
-      .set("x-csrf-token", csrf)
-      .send({
-        roomId: room.id,
-        startDate: addDaysISO(startDate, 2),
-        endDate: addDaysISO(startDate, 1),
-        reason: "",
-      });
-    expect(overlapping.status).toBe(400);
-  });
-
-  it("creates, updates and deletes a room", async () => {
-    const payload = {
-      slug: "testovaci-pokoj",
-      name_cs: "Testovací pokoj",
-      name_en: "Test room",
-      desc_cs: "Klidný testovací pokoj s oknem do dvora.",
-      desc_en: "A quiet test room with a window onto the courtyard.",
-      capacity_adults: 2,
-      capacity_children: 0,
-      size_m2: 16,
-      bed_cs: "Francouzská postel",
-      bed_en: "Double bed",
-      bathroom: "private",
-      price_cents: 8500,
-      cleaning_fee_cents: 1500,
-      units: 1,
-      amenities: ["wifi", "linen"],
-      image: "/images/room-light.webp",
-      active: true,
-      sort: 50,
-    };
-
-    const created = await agent
-      .post("/api/admin/rooms")
-      .set("x-csrf-token", csrf)
-      .send(payload);
-    expect(created.status).toBe(201);
-    const id = created.body.room.id;
-
-    const duplicate = await agent
-      .post("/api/admin/rooms")
-      .set("x-csrf-token", csrf)
-      .send(payload);
-    expect(duplicate.status).toBe(409);
-
-    const updated = await agent
-      .put(`/api/admin/rooms/${id}`)
-      .set("x-csrf-token", csrf)
-      .send({ ...payload, price_cents: 9000, active: false });
-    expect(updated.status).toBe(200);
-    expect(updated.body.room.priceCents).toBe(9000);
-    expect(updated.body.room.active).toBe(false);
-
-    const invalid = await agent
-      .put(`/api/admin/rooms/${id}`)
-      .set("x-csrf-token", csrf)
-      .send({ ...payload, slug: "Špatný Slug" });
-    expect(invalid.status).toBe(400);
-
-    const removed = await agent
-      .delete(`/api/admin/rooms/${id}`)
-      .set("x-csrf-token", csrf);
-    expect(removed.status).toBe(200);
-  });
-
-  it("manages roles and blocks managers from user admin", async () => {
-    const created = await agent
+    const created = await adminAgent
       .post("/api/admin/users")
-      .set("x-csrf-token", csrf)
+      .set("x-csrf-token", csrfToken)
       .send({
-        name: "Manažer",
-        email: "manager@primaverahostel.test",
-        password: testManagerPassword,
+        email: "manager@studio-vlnka.test",
+        name: "Test manager",
+        password: "test-only-manager-password-4821",
         role: "manager",
       });
     expect(created.status).toBe(201);
 
-    const manager = request.agent(app);
-    const login = await manager
-      .post("/api/admin/login")
-      .send({ email: "manager@primaverahostel.test", password: testManagerPassword });
-    expect(login.status).toBe(200);
-
-    const forbidden = await manager.get("/api/admin/users");
-    expect(forbidden.status).toBe(403);
-
-    const allowed = await manager.get("/api/admin/reservations");
-    expect(allowed.status).toBe(200);
-
-    const users = await agent.get("/api/admin/users");
+    const users = await adminAgent.get("/api/admin/users");
     expect(users.status).toBe(200);
-    const managerRow = users.body.users.find(
-      (row: { email: string }) => row.email === "manager@primaverahostel.test"
-    );
+    const admin = users.body.find((user: { email: string }) => user.email === "owner@studio-vlnka.test");
+    expect(admin).toBeTruthy();
 
-    const deactivated = await agent
-      .patch(`/api/admin/users/${managerRow.id}`)
-      .set("x-csrf-token", csrf)
-      .send({ active: false });
-    expect(deactivated.status).toBe(200);
+    const managerAgent = request.agent(app);
+    const managerLogin = await managerAgent.post("/api/admin/login").send({
+      email: "manager@studio-vlnka.test",
+      password: "test-only-manager-password-4821",
+    });
+    expect(managerLogin.status).toBe(200);
 
-    const blocked = await request(app)
-      .post("/api/admin/login")
-      .send({ email: "manager@primaverahostel.test", password: testManagerPassword });
-    expect(blocked.status).toBe(401);
-  });
+    const managerUsers = await managerAgent.get("/api/admin/users");
+    expect(managerUsers.status).toBe(403);
+    expect(managerUsers.body.error).toBe("FORBIDDEN");
 
-  it("reads and updates content, reviews and messages", async () => {
-    const content = await agent.get("/api/admin/content");
-    expect(content.status).toBe(200);
-    expect(content.body.content.length).toBeGreaterThan(0);
+    const roleEscalation = await managerAgent
+      .put(`/api/admin/users/${admin.id}`)
+      .set("x-csrf-token", managerLogin.body.csrf)
+      .send({ role: "admin" });
+    expect(roleEscalation.status).toBe(403);
+    expect(roleEscalation.body.error).toBe("FORBIDDEN");
 
-    const updated = await agent
-      .put("/api/admin/content/hero_eyebrow")
-      .set("x-csrf-token", csrf)
-      .send({ cs: "Testovací eybrow", en: "Test eyebrow" });
-    expect(updated.status).toBe(200);
-
-    const reviews = await agent.get("/api/admin/reviews");
-    expect(reviews.status).toBe(200);
-    expect(reviews.body.reviews.length).toBeGreaterThan(0);
-
-    const review = await agent
-      .post("/api/admin/reviews")
-      .set("x-csrf-token", csrf)
-      .send({
-        author: "Test Host",
-        country: "Česko",
-        rating: 5,
-        text_cs: "Velmi příjemný testovací pobyt.",
-        text_en: "A very pleasant test stay.",
-        stay_date: addDaysISO(todayISO(), -20),
-        source: "Test",
-        published: true,
-        demo: true,
-      });
-    expect(review.status).toBe(201);
-
-    const messages = await agent.get("/api/admin/messages");
-    expect(messages.status).toBe(200);
-    expect(messages.body.messages.length).toBeGreaterThan(0);
-    const message = messages.body.messages[0];
-
-    const handled = await agent
-      .patch(`/api/admin/messages/${message.id}`)
-      .set("x-csrf-token", csrf)
-      .send({ handled: true });
-    expect(handled.status).toBe(200);
-  });
-
-  it("refuses unknown settings and logs out", async () => {
-    const unknown = await agent
-      .put("/api/admin/settings")
-      .set("x-csrf-token", csrf)
-      .send({ not_a_setting: "1" });
-    expect(unknown.status).toBe(400);
-    expect(unknown.body.error).toBe("SETTING_NOT_ALLOWED");
-
-    const logout = await agent.post("/api/admin/logout").set("x-csrf-token", csrf);
-    expect(logout.status).toBe(200);
-
-    const me = await agent.get("/api/admin/me");
-    expect(me.status).toBe(401);
+    const passwordChange = await managerAgent
+      .put(`/api/admin/users/${admin.id}`)
+      .set("x-csrf-token", managerLogin.body.csrf)
+      .send({ password: "attacker-controlled-password" });
+    expect(passwordChange.status).toBe(403);
   });
 });

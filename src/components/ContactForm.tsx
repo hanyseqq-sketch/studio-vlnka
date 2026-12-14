@@ -133,7 +133,7 @@ export default function ContactForm() {
           {error}
         </p>
       ) : null}
-      <button type="submit" className="btn btn-olive mt-3" disabled={state === "sending"}>
+      <button type="submit" className="btn btn-gold mt-3" disabled={state === "sending"}>
         {state === "sending" ? t("contact.sending") : t("contact.send")}
       </button>
     </form>

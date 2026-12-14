@@ -27,6 +27,7 @@ import {
   hashPassword,
   requireAuth,
   requireCsrf,
+  requireRole,
   safeUser,
   setSessionCookie,
   verifyPassword,
@@ -368,6 +369,22 @@ function appointmentOut(
   };
 }
 
+/** Public booking lookup retains the response shape without returning contact data. */
+function publicAppointmentOut(
+  row: AppointmentRow,
+  service?: ServiceRow | null,
+  stylist?: StylistRow | null
+) {
+  return {
+    ...appointmentOut(row, service, stylist),
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    notes: "",
+  };
+}
+
 function csvCell(value: unknown): string {
   const str = value == null ? "" : String(value);
   return /[";\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
@@ -461,6 +478,14 @@ export function createApp(options: AppOptions = {}): { app: Express; db: Db } {
   const formLimiter = rateLimit({
     windowMs: 60 * 60 * 1000,
     limit: 20,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    skip: skipLimiter,
+    handler: (_req, res) => res.status(429).json({ error: "RATE_LIMITED" }),
+  });
+  const appointmentLookupLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 8,
     standardHeaders: "draft-7",
     legacyHeaders: false,
     skip: skipLimiter,
@@ -684,7 +709,7 @@ export function createApp(options: AppOptions = {}): { app: Express; db: Db } {
     }
   });
 
-  api.get("/appointments/:code", (req, res, next) => {
+  api.get("/appointments/:code", appointmentLookupLimiter, (req, res, next) => {
     try {
       const code = String(req.params.code || "").toUpperCase();
       const row = db.prepare("SELECT * FROM appointments WHERE code = ?").get(code) as
@@ -693,13 +718,13 @@ export function createApp(options: AppOptions = {}): { app: Express; db: Db } {
       if (!row) throw new AppError(404, "NOT_FOUND");
       const service = getServiceById(db, row.service_id);
       const stylist = getStylistById(db, row.stylist_id);
-      res.json({ appointment: appointmentOut(row, service, stylist) });
+      res.json({ appointment: publicAppointmentOut(row, service, stylist) });
     } catch (err) {
       next(err);
     }
   });
 
-  api.post("/appointments/lookup", formLimiter, (req, res, next) => {
+  api.post("/appointments/lookup", appointmentLookupLimiter, (req, res, next) => {
     try {
       const input = appointmentLookupSchema.parse(req.body);
       const code = input.code.toUpperCase();
@@ -709,7 +734,7 @@ export function createApp(options: AppOptions = {}): { app: Express; db: Db } {
       if (!row) throw new AppError(404, "NOT_FOUND");
       const service = getServiceById(db, row.service_id);
       const stylist = getStylistById(db, row.stylist_id);
-      res.json({ appointment: appointmentOut(row, service, stylist) });
+      res.json({ appointment: publicAppointmentOut(row, service, stylist) });
     } catch (err) {
       next(err);
     }
@@ -800,6 +825,7 @@ export function createApp(options: AppOptions = {}): { app: Express; db: Db } {
   });
 
   admin.use(requireAuth);
+  admin.use("/users", requireRole("admin"));
 
   admin.get("/me", (req, res) => {
     res.json({ user: req.user ? safeUser(req.user) : null, csrf: req.csrfToken });

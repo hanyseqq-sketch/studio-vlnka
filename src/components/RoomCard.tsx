@@ -37,7 +37,7 @@ export default function RoomCard({ room, search, showUnavailable = false }: Prop
         {room.availability ? (
           <span
             className={`badge badge-float ${unavailable ? "badge-danger" : ""}`}
-            style={unavailable ? undefined : { background: "rgba(255,253,248,.94)", color: "var(--olive-deep)" }}
+            style={unavailable ? undefined : { background: "rgba(255,253,248,.94)", color: "var(--gold-accents)" }}
           >
             {unavailable
               ? t("common.unavailable")
@@ -93,7 +93,7 @@ export default function RoomCard({ room, search, showUnavailable = false }: Prop
           ) : (
             <Link
               to={`/booking?room=${room.slug}${query ? `&${query}` : ""}`}
-              className="btn btn-olive btn-sm"
+              className="btn btn-gold btn-sm"
             >
               {t("common.select")} <ArrowUpRight size={15} />
             </Link>

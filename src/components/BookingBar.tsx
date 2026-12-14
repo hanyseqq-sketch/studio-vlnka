@@ -145,7 +145,7 @@ export default function BookingBar({ defaults, roomSlug, compact = false, id }: 
           ))}
         </select>
       </div>
-      <button type="submit" className="btn btn-olive">
+      <button type="submit" className="btn btn-gold">
         <Search size={17} />
         {roomSlug ? t("common.checkAvailability") : t("common.search")}
       </button>

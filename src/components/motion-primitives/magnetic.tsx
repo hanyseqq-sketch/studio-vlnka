@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   motion,
   useMotionValue,
@@ -9,6 +9,18 @@ import {
 } from 'motion/react';
 
 const SPRING_CONFIG = { stiffness: 26.7, damping: 4.1, mass: 0.2 };
+
+function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState<boolean>(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const handler = () => setReduced(mq.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+  return reduced;
+}
 
 export type MagneticProps = {
   children: React.ReactNode;
@@ -25,16 +37,20 @@ export function Magnetic({
   actionArea = 'self',
   springOptions = SPRING_CONFIG,
 }: MagneticProps) {
+  const reducedMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const springX = useSpring(x, springOptions);
-  const springY = useSpring(y, springOptions);
+  const springX = reducedMotion ? undefined : useSpring(x, springOptions);
+  const springY = reducedMotion ? undefined : useSpring(y, springOptions);
 
   useEffect(() => {
+    if (reducedMotion) {
+      return undefined;
+    }
     const calculateDistance = (e: MouseEvent) => {
       if (ref.current) {
         const rect = ref.current.getBoundingClientRect();
@@ -61,9 +77,12 @@ export function Magnetic({
     return () => {
       document.removeEventListener('mousemove', calculateDistance);
     };
-  }, [ref, isHovered, intensity, range]);
+  }, [reducedMotion, ref, isHovered, intensity, range]);
 
   useEffect(() => {
+    if (reducedMotion) {
+      return undefined;
+    }
     if (actionArea === 'parent' && ref.current?.parentElement) {
       const parent = ref.current.parentElement;
 
@@ -80,7 +99,7 @@ export function Magnetic({
     } else if (actionArea === 'global') {
       setIsHovered(true);
     }
-  }, [actionArea]);
+  }, [reducedMotion, actionArea]);
 
   const handleMouseEnter = () => {
     if (actionArea === 'self') {
@@ -102,8 +121,7 @@ export function Magnetic({
       onMouseEnter={actionArea === 'self' ? handleMouseEnter : undefined}
       onMouseLeave={actionArea === 'self' ? handleMouseLeave : undefined}
       style={{
-        x: springX,
-        y: springY,
+        ...(reducedMotion ? {} : { x: springX, y: springY }),
       }}
     >
       {children}

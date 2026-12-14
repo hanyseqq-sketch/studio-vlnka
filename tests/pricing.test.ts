@@ -1,59 +1,46 @@
-import { beforeAll, describe, expect, it } from "vitest";
-import request from "supertest";
-import type { Express } from "express";
-import { createApp } from "../server/app.js";
-import { openDb, type Db } from "../server/db.js";
+import { describe, expect, it } from "vitest";
 import {
   addDaysISO,
-  calculateQuote,
-  fitsParty,
-  makeReservationCode,
-  maskEmail,
-  nightsBetween,
-  parseISODate,
-  rangesOverlap,
+  buildSlots,
+  daysBetween,
+  isValidISODate,
+  makeAppointmentCode,
+  minToTime,
+  timeToMin,
   todayISO,
-  validateParty,
-  validateStayDates,
-} from "../server/pricing.ts";
+} from "../server/pricing.js";
 
-process.env.NODE_ENV = "test";
-process.env.ADMIN_EMAIL = "admin@primaverahostel.test";
-const testAdminPassword = `test-admin-${process.pid}-${Date.now()}`;
-const testManagerPassword = `test-manager-${process.pid}-${Date.now()}`;
-process.env.ADMIN_PASSWORD = testAdminPassword;
-
-let app: Express;
-let db: Db;
-let agent: ReturnType<typeof request.agent>;
-let csrf = "";
-let roomSlug = "";
-let reservationCode = "";
-
-const checkIn = addDaysISO(todayISO(), 30);
-const checkOut = addDaysISO(todayISO(), 33);
-
-function bookingBody(overrides: Record<string, unknown> = {}) {
-  return {
-    idempotencyKey: `test-${Math.random().toString(36).slice(2, 12)}`,
-    roomSlug,
-    checkIn,
-    checkOut,
-    adults: 2,
-    children: 0,
-  };
-}
-
-describe("API", () => {
-  beforeAll(async () => {
-    app = (await createApp()).app;
-    db = (await createApp()).db;
-    agent = request.agent(app);
+describe("salon appointment scheduling helpers", () => {
+  it("parses and formats appointment times", () => {
+    expect(timeToMin("09:30")).toBe(570);
+    expect(timeToMin("24:00")).toBeNull();
+    expect(timeToMin("9:30")).toBeNull();
+    expect(minToTime(570)).toBe("09:30");
   });
 
-  it("health endpoint", async () => {
-    const res = await agent.get("/api/health");
-    expect(res.status).toBe(200);
-    expect(res.body.ok).toBe(true);
+  it("uses valid ISO dates and advances dates without local-time drift", () => {
+    expect(isValidISODate("2026-02-28")).toBe(true);
+    expect(isValidISODate("2026-02-30")).toBe(false);
+    expect(addDaysISO("2026-02-28", 1)).toBe("2026-03-01");
+    expect(daysBetween("2026-02-28", "2026-03-03")).toBe(3);
+    expect(isValidISODate(todayISO())).toBe(true);
+  });
+
+  it("builds slots after lead time and excludes appointments that overlap", () => {
+    const slots = buildSlots({
+      window: { startMin: 540, endMin: 720 },
+      durationMin: 60,
+      stepMin: 30,
+      busy: [{ startMin: 600, endMin: 660 }],
+      earliestStartMin: 570,
+    });
+
+    expect(slots).toEqual([{ time: "11:00", startMin: 660, endMin: 720 }]);
+  });
+
+  it("creates long, high-entropy salon appointment codes", () => {
+    const codes = Array.from({ length: 100 }, makeAppointmentCode);
+    expect(codes.every((code) => /^VLN-[A-F0-9]{16}$/.test(code))).toBe(true);
+    expect(new Set(codes).size).toBe(codes.length);
   });
 });
