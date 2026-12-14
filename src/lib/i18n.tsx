@@ -344,11 +344,11 @@ const cs = {
   "notfound.text": "Stránka možná změnila adresu, nebo je odkaz neplatný.",
   "notfound.home": "Zpět na úvod",
 
-  "meta.rooms": "Pokoje — Primavera Hostel",
-  "meta.room": "Pokoj — Primavera Hostel",
-  "meta.booking": "Rezervace — Primavera Hostel",
-  "meta.confirmation": "Rezervace — Primavera Hostel",
-  "meta.contact": "Kontakt — Primavera Hostel",
+  "meta.rooms": "Služby — Studio Vlnka",
+  "meta.room": "Služba — Studio Vlnka",
+  "meta.booking": "Rezervace — Studio Vlnka",
+  "meta.confirmation": "Rezervace — Studio Vlnka",
+  "meta.contact": "Kontakt — Studio Vlnka",
 } as const;
 
 type Dict = typeof cs;
@@ -687,11 +687,11 @@ const en: Record<Key, string> = {
   "notfound.text": "The page may have moved, or the link is broken.",
   "notfound.home": "Back home",
 
-  "meta.rooms": "Rooms — Primavera Hostel",
-  "meta.room": "Room — Primavera Hostel",
-  "meta.booking": "Booking — Primavera Hostel",
-  "meta.confirmation": "Booking — Primavera Hostel",
-  "meta.contact": "Contact — Primavera Hostel",
+  "meta.rooms": "Services — Studio Vlnka",
+  "meta.room": "Service — Studio Vlnka",
+  "meta.booking": "Booking — Studio Vlnka",
+  "meta.confirmation": "Booking — Studio Vlnka",
+  "meta.contact": "Contact — Studio Vlnka",
 };
 
 const dictionaries: Record<Lang, Record<Key, string>> = { cs, en };

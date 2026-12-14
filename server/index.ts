@@ -7,14 +7,14 @@ const { app, db } = createApp();
 db.prepare("DELETE FROM sessions WHERE expires_at < ?").run(new Date().toISOString());
 
 const server = app.listen(port, "0.0.0.0", () => {
-  console.log(`[primavera-hostel] API listening on http://localhost:${port}`);
+  console.log(`[studio-vlnka] API listening on http://localhost:${port}`);
   if (process.env.NODE_ENV !== "production") {
-    console.log("[primavera-hostel] Frontend dev server: http://localhost:5173");
+    console.log("[studio-vlnka] Frontend dev server: http://localhost:5173");
   }
 });
 
 function shutdown(signal: string) {
-  console.log(`[primavera-hostel] ${signal}, shutting down`);
+  console.log(`[studio-vlnka] ${signal}, shutting down`);
   server.close(() => {
     try {
       db.close();

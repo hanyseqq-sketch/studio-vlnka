@@ -58,7 +58,7 @@ export default function AdminLayout() {
   const meta = META[location.pathname] ?? { title: "Administrace", text: "" };
 
   useEffect(() => {
-    document.title = `${meta.title} — Primavera Hostel admin`;
+    document.title = `${meta.title} — Studio Vlnka admin`;
   }, [meta.title]);
 
   if (loading) {
@@ -81,7 +81,7 @@ export default function AdminLayout() {
       <aside className="admin-sidebar">
         <div className="admin-brand">
           <div>
-            <span className="brand-name">Primavera Hostel</span>
+            <span className="brand-name">Studio Vlnka</span>
             <span className="brand-sub">Administrace · demo</span>
           </div>
         </div>
