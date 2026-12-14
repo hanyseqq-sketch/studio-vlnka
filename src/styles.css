@@ -3307,29 +3307,6 @@ body::after {
 
 /* Sections fade in as they enter the viewport. Chrome-only progressive
    enhancement; elsewhere the content is simply visible. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .salon-service-card,
-    .look-card,
-    .stylist-card,
-    .ritual-card {
-      animation: reveal-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 50%;
-    }
-  }
-}
-
-@keyframes reveal-rise {
-  from {
-    opacity: 0;
-    translate: 0 20px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
 
 /* =========================================================
    Button system
@@ -3488,8 +3465,8 @@ body {
 .ambient-glow-gold {
   background: radial-gradient(
     circle,
-    rgba(212, 180, 115, 0.2) 0%,
-    rgba(212, 180, 115, 0.07) 32%,
+    rgba(212, 180, 115, 0.26) 0%,
+    rgba(212, 180, 115, 0.09) 32%,
     rgba(212, 180, 115, 0) 62%
   );
 }
@@ -3649,4 +3626,97 @@ body {
     linear-gradient(110deg, rgba(10, 10, 13, 0.93) 0%, rgba(17, 14, 11, 0.84) 55%, rgba(30, 22, 16, 0.68) 100%),
     radial-gradient(ellipse at 82% 50%, rgba(119, 82, 50, 0.28), transparent 40%),
     url("/images/studio-interior.jpg") center / cover no-repeat;
+}
+
+/* =========================================================
+   Entrance motion
+   IntersectionObserver reveals (ScrollReveal.tsx), a staged
+   hero entrance and a short page transition.
+   ========================================================= */
+
+.page-shell {
+  animation: page-enter 0.55s var(--ease) both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.reveal-target {
+  opacity: 0;
+  translate: 0 26px;
+  transition:
+    opacity 0.8s var(--ease-slow),
+    translate 0.9s var(--ease-slow);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-target.is-revealed {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .salon-hero h1,
+  .salon-hero .lead,
+  .salon-hero-actions,
+  .hero-look-hint,
+  .hero-note {
+    animation: hero-enter 0.95s var(--ease-slow) both;
+  }
+
+  .salon-hero h1 {
+    animation-delay: 0.06s;
+  }
+
+  .salon-hero .lead {
+    animation-delay: 0.16s;
+  }
+
+  .salon-hero-actions {
+    animation-delay: 0.24s;
+  }
+
+  .hero-look-hint {
+    animation-delay: 0.3s;
+  }
+
+  .hero-note {
+    animation-delay: 0.36s;
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-shell,
+  .salon-hero h1,
+  .salon-hero .lead,
+  .salon-hero-actions,
+  .hero-look-hint,
+  .hero-note {
+    animation: none;
+  }
+
+  .reveal-target {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
 }
