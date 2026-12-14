@@ -13,14 +13,16 @@ export default function Layout() {
   const { settings } = useSite();
   const location = useLocation();
 
+  const isHome = location.pathname === "/" || location.pathname === "/services";
+
   return (
     <>
       <Suspense fallback={null}>
         <AmbientBackdrop />
       </Suspense>
-      <Header />
+      {!isHome && <Header />}
       {settings.bookingMode === "demo" ? (
-        <aside className={`demo-banner${location.pathname === "/" || location.pathname === "/services" ? " demo-banner-home" : ""}`} role="note">
+        <aside className={`demo-banner${isHome ? " demo-banner-home" : ""}`} role="note">
           <p className="eyebrow">{t("demo.bannerTitle")}</p>
           <p>{t("demo.bannerText")}</p>
         </aside>
@@ -29,7 +31,7 @@ export default function Layout() {
       <main
         id="main"
         key={location.pathname}
-        className={`page-shell${location.pathname === "/" || location.pathname === "/services" ? " page-shell-home" : ""}`}
+        className={`page-shell${isHome ? " page-shell-home" : ""}`}
       >
         <Suspense fallback={null}>
           <Outlet />

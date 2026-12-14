@@ -5399,6 +5399,14 @@ body {
   padding-right: 12px;
 }
 
+.brand-logo-img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
+
 .brand-word {
   line-height: 1.15;
 }
@@ -5443,33 +5451,28 @@ body {
 .salon-hero-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-left: auto;
+  gap: 18px;
+  margin-top: 10px;
 }
 
-.hero-language {
-  display: flex;
-  gap: 8px;
+.salon-hero-video {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: rgba(245, 240, 232, 0.92);
+  border: 1px solid rgba(245, 240, 232, 0.35);
+  background: transparent;
+  text-decoration: none;
 }
 
-.hero-language button {
-  border: 1px solid rgba(212, 180, 115, 0.35);
-  background: rgba(10, 8, 6, 0.35);
-  color: rgba(245, 240, 232, 0.7);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 6px 12px;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: all 0.25s var(--ease);
-}
-
-.hero-language button[aria-pressed="true"] {
-  border-color: var(--gold-accents);
-  color: var(--gold-very-warm);
-  background: rgba(212, 180, 115, 0.12);
+.salon-hero-video:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(245, 240, 232, 0.6);
 }
 
 .hero-book {
@@ -5502,11 +5505,21 @@ body {
   z-index: 4;
   width: min(92vw, 1080px);
   margin: 0 auto;
-  padding-top: 26vh;
+  padding-top: 24vh;
   padding-bottom: clamp(60px, 10vh, 120px);
   padding-inline: 30px;
   color: var(--fg);
   max-width: 860px;
+}
+
+.salon-hero-eyebrow {
+  color: #d5b67a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+  display: block;
 }
 
 .salon-hero-title {
@@ -5515,24 +5528,22 @@ body {
   line-height: 0.92;
   letter-spacing: -0.05em;
   font-weight: 400;
-  margin: 0 0 16px;
+  margin: 0 0 20px;
   color: var(--fg);
   text-wrap: balance;
 }
 
 .salon-hero-title i {
-  color: var(--gold-very-warm);
+  color: #d6aa66;
   font-style: italic;
 }
 
-.salon-hero-subhead {
-  font-size: 0.75rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--gold-accents);
-  font-weight: 600;
-  margin: 0 0 32px;
-  display: block;
+.salon-hero-lead {
+  max-width: 56ch;
+  font-size: clamp(1rem, 2vw, 1.22rem);
+  line-height: 1.65;
+  color: rgba(245, 240, 232, 0.9);
+  margin: 0 0 34px;
 }
 
 .salon-hero-cta {
@@ -5583,8 +5594,9 @@ body {
     text-align: left;
   }
   .salon-hero-title { font-size: clamp(2.8rem, 13vw, 4.6rem); }
-  .salon-hero-subhead { font-size: 0.7rem; margin: 0 0 24px; }
-  .salon-hero-cta { width: 100%; justify-content: center; }
+  .salon-hero-lead { font-size: 0.95rem; margin: 0 0 24px; }
+  .salon-hero-actions { flex-direction: column; align-items: flex-start; }
+  .salon-hero-cta, .salon-hero-video { width: 100%; justify-content: center; }
 }
 
 @media (max-width: 480px) {
