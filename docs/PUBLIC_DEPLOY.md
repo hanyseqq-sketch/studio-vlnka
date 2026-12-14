@@ -42,7 +42,7 @@ Tahle appka je **Node.js server + SQLite soubor**. Pro trvalá data by potřebov
 ## Co bude potřeba před zveřejněním
 
 1. Vybrat hosting: pro 0 Kč Render Free (s dočasným SQLite).
-2. Nastavit env: `NODE_ENV=production`, `COOKIE_SECURE=1`, `TRUST_PROXY=1`, `DB_PATH=./data/primavera-hostel.db`, `ALLOWED_ORIGIN=https://...`, silné `ADMIN_EMAIL/ADMIN_PASSWORD`.
+2. Nastavit env: `NODE_ENV=production`, `COOKIE_SECURE=1`, `TRUST_PROXY=1`, `DB_PATH=./data/studio-vlnka.db`, `ALLOWED_ORIGIN=https://...`, silné `ADMIN_EMAIL/ADMIN_PASSWORD`.
 3. Nepřidávat disk ani placený plán.
 4. Po nasazení zkontrolovat demo banner, booking, obsazenost termínů, admin.
 5. Neříkat, že jde o skutečné rezervace/platby/ověřené recenze. Nepoužívat skutečné osobní údaje.

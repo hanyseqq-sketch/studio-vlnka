@@ -1,4 +1,4 @@
-# Nasazení a předání — Primavera Hostel
+# Nasazení a předání — Studio Vlnka
 
 ## 1. Požadavky
 
@@ -13,7 +13,7 @@
 2. Nastavte minimálně:
    - `NODE_ENV=production`
    - `PORT=5174` (nebo port za reverse proxy)
-   - `DB_PATH=/var/lib/primavera-hostel/primavera-hostel.db`
+   - `DB_PATH=/var/lib/studio-vlnka/studio-vlnka.db`
    - `ALLOWED_ORIGIN=https://vase-domena.cz`
    - `ADMIN_EMAIL` a `ADMIN_PASSWORD` (silné heslo, před prvním startem)
 3. Zkontrolujte `CURRENCY_RATE_CZK` a další demo hodnoty v Admin > Nastavení.

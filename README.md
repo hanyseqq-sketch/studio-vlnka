@@ -47,3 +47,4 @@ Render reads `render.yaml` and builds the included Dockerfile. The free instance
 - `public/` — static assets
 - `tests/` — API and pricing checks
 - `docs/` — deployment notes and screenshots
+- `docs/CONTINUATION.md` — stav projektu a jak pokračovat bez původního chatu
