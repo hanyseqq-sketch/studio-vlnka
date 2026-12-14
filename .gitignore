@@ -4,6 +4,7 @@ data/*.db
 data/*.db-*
 .env
 .env.local
+.mcp.json
 *.log
 .admin-credentials
 .DS_Store

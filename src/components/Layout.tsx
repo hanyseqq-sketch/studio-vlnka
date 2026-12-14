@@ -20,13 +20,17 @@ export default function Layout() {
       </Suspense>
       <Header />
       {settings.bookingMode === "demo" ? (
-        <aside className="demo-banner" role="note">
+        <aside className={`demo-banner${location.pathname === "/" || location.pathname === "/services" ? " demo-banner-home" : ""}`} role="note">
           <p className="eyebrow">{t("demo.bannerTitle")}</p>
           <p>{t("demo.bannerText")}</p>
         </aside>
       ) : null}
       <ScrollReveal />
-      <main id="main" key={location.pathname} className="page-shell">
+      <main
+        id="main"
+        key={location.pathname}
+        className={`page-shell${location.pathname === "/" || location.pathname === "/services" ? " page-shell-home" : ""}`}
+      >
         <Suspense fallback={null}>
           <Outlet />
         </Suspense>

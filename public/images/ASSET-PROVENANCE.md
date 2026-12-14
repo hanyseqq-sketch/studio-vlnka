@@ -25,3 +25,8 @@ encoding changed.
 These are licensed editorial stock photographs, not photographs of Studio Vlnka clients or premises.
 Before commercial launch, replace them with original, properly licensed photographs of the real studio,
 and update this manifest. No person, business or result is presented as belonging to Studio Vlnka.
+- `studio-interior-gold.webp`: Unsplash photo `photo-1792523227995-9ac04cf1d94d` by Xalo Mustafa.
+  - Source: https://unsplash.com/photos/barber-chairs-in-modern-salon-k79pEH5HB84
+  - License: Unsplash License (the Unsplash page lists it as free to use).
+  - Use: illustrative dark salon atmosphere only; the photo depicts another barbershop and is not Studio Vlnka's premises.
+  - Downloaded as WebP at 2400×1600; approximately 372 kB.

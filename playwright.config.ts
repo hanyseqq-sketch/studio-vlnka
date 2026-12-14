@@ -30,6 +30,14 @@ export default defineConfig({
     trace: "retain-on-failure",
     video: "off",
     screenshot: "only-on-failure",
+    ...(process.env.PW_CHROMIUM_PATH
+      ? {
+          launchOptions: {
+            executablePath: process.env.PW_CHROMIUM_PATH,
+            args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
+          },
+        }
+      : {}),
   },
   webServer: {
     command: "PORT=4174 DB_PATH=./data/e2e.db ALLOWED_ORIGIN=http://127.0.0.1:4174 npm start",
