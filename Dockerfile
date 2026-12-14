@@ -35,4 +35,4 @@ COPY --from=build /app/.env.example ./.env.example
 
 USER app
 EXPOSE 5174
-CMD ["node", "--import", "tsx", "server/index.ts"]
+CMD ["npm", "start"]
