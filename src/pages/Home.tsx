@@ -6,6 +6,7 @@ import { useI18n } from "../lib/i18n";
 import { usePageMeta } from "../lib/seo";
 import type { Service, Stylist } from "../lib/types";
 import { Marquee } from "../components/ui/marquee";
+import HeroHeadline from "../components/HeroHeadline";
 const SplitText = lazy(() => import("../components/SplitText"));
 const TextEffect = lazy(() => import("../components/motion-primitives/text-effect").then((m) => ({ default: m.TextEffect })));
 const Magnetic = lazy(() => import("../components/motion-primitives/magnetic").then((m) => ({ default: m.Magnetic })));
@@ -36,7 +37,7 @@ export default function Home() {
       </picture>
       <div className="container salon-hero-inner">
         <Suspense fallback={<span className="eyebrow">{en ? "A little salon in Brno" : "Malé kadeřnické studio v Brně"}</span>}><TextEffect as="span" className="eyebrow" per="word" preset="fade-in-blur">{en ? "A little salon in Brno" : "Malé kadeřnické studio v Brně"}</TextEffect></Suspense>
-        <h1 className="display">{en ? <>Good hair.<br/><i>Good feeling.</i></> : <>Vlasy, ve kterých<br/><i>se cítíte sami sebou.</i></>}</h1>
+        <HeroHeadline lang={en ? "en" : "cs"} />
         <p className="lead">{en ? "Thoughtful cuts, colour and care. A calm chair, a good coffee, and time to get it right." : "Střih, barva a péče s rozmyslem. Klidné křeslo, dobrá káva a dost času, aby výsledek seděl právě vám."}</p>
         <div className="salon-hero-actions"><Suspense fallback={<Link className="btn btn-olive" to="/booking">{en ? "Book an appointment" : "Objednat se"}<ArrowRight size={16}/></Link>}><Magnetic actionArea="parent"><Link className="btn btn-olive" to="/booking">{en ? "Book an appointment" : "Objednat se"}<ArrowRight size={16}/></Link></Magnetic></Suspense><a className="text-link" href="#services">{en ? "Explore services" : "Prohlédnout služby"}<ArrowDown size={15}/></a></div>
         <div className="hero-note"><span className="hero-note-mark">V</span><span>{en ? "Studio Vlnka · Brno" : "Studio Vlnka · Brno, Veveří"}</span><span className="hero-note-dot">✦</span><span>{en ? "By appointment" : "Jen na objednání"}</span></div>

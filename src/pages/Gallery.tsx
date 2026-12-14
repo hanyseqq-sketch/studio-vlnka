@@ -2,13 +2,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useI18n } from "../lib/i18n";
 import { usePageMeta } from "../lib/seo";
+import { LOOKS } from "../lib/looks";
 
-const looks = [
-  { cs: "Studio", en: "The studio", type: "look-studio", image: "/images/studio-interior.jpg", noteCs: "Prostor připravený na pracovní pohyb, světlo a detail.", noteEn: "A space designed around movement, light and detail." },
-  { cs: "Péče o vlasy", en: "Hair care", type: "look-care", image: "/images/studio-styling.jpg", noteCs: "Klidná péče s důrazem na kontakt a přesný postup.", noteEn: "Calm care with attention to contact and process." },
-  { cs: "Precizní střih", en: "Precision cut", type: "look-cut", image: "/images/studio-hero.jpg", noteCs: "Kontrola linie, hmatu a finálního tvaru.", noteEn: "Control of line, texture and final shape." },
-  { cs: "Barva a lesk", en: "Colour and shine", type: "look-colour", image: "/images/studio-colour.jpg", noteCs: "Ilustrační barevná inspirace, ne výsledek konkrétního klienta.", noteEn: "Illustrative colour inspiration, not a result on a specific client." },
-];
 
 export default function Gallery() {
   const { lang } = useI18n();
@@ -31,7 +26,7 @@ export default function Gallery() {
       <section className="section section-charcoal">
         <div className="container">
           <div className="look-grid">
-            {looks.map((look, index) => (
+            {LOOKS.map((look, index) => (
               <article className="look-card" key={look.type}>
                 <div className={`look-art ${look.type}`} aria-hidden="true">
                   <span className="look-number">0{index + 1}</span>
