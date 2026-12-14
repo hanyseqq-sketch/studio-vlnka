@@ -3448,3 +3448,134 @@ body::after {
     letter-spacing: 0.1em;
   }
 }
+
+/* =========================================================
+   Ambient background
+   A fixed field of warm light that drifts with scroll and,
+   on pointer devices, follows the cursor. Decorative only.
+   ========================================================= */
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: transparent;
+}
+
+.ambient {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(61, 46, 36, 0.24), transparent 55%),
+    #0a0a0d;
+}
+
+.ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120vmax;
+  height: 120vmax;
+  margin: -60vmax 0 0 -60vmax;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+.ambient-glow-gold {
+  background: radial-gradient(
+    circle,
+    rgba(212, 180, 115, 0.2) 0%,
+    rgba(212, 180, 115, 0.07) 32%,
+    rgba(212, 180, 115, 0) 62%
+  );
+}
+
+.ambient-glow-umber {
+  background: radial-gradient(
+    circle,
+    rgba(122, 74, 44, 0.26) 0%,
+    rgba(95, 78, 57, 0.09) 36%,
+    rgba(95, 78, 57, 0) 66%
+  );
+}
+
+.ambient-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 720px;
+  height: 720px;
+  margin: -360px 0 0 -360px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 197, 109, 0.12),
+    rgba(232, 197, 109, 0.04) 40%,
+    transparent 68%
+  );
+  will-change: transform;
+}
+
+/* Let the atmosphere show through the section surfaces. */
+.salon-intro {
+  background: rgba(17, 16, 14, 0.7);
+}
+
+.salon-ticker {
+  background: rgba(28, 23, 18, 0.86);
+}
+
+.salon-ritual {
+  background: linear-gradient(140deg, rgba(24, 21, 18, 0.82), rgba(13, 12, 11, 0.68) 70%);
+}
+
+.salon-services {
+  background: rgba(17, 16, 14, 0.68);
+}
+
+.salon-quote {
+  background: rgba(27, 23, 18, 0.64);
+}
+
+.salon-team {
+  background: rgba(14, 13, 12, 0.72);
+}
+
+.salon-book-cta {
+  background:
+    radial-gradient(ellipse at 82% 8%, rgba(212, 180, 115, 0.14), transparent 34%),
+    linear-gradient(125deg, rgba(32, 25, 17, 0.78), rgba(17, 16, 14, 0.66) 72%);
+}
+
+.section-charcoal {
+  background: rgba(30, 28, 27, 0.72);
+}
+
+.site-footer {
+  background: rgba(30, 28, 27, 0.78);
+}
+
+.site-footer.salon-footer {
+  background: rgba(13, 12, 11, 0.86);
+}
+
+@media (hover: none) {
+  .ambient-pointer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow,
+  .ambient-pointer {
+    will-change: auto;
+  }
+
+  .ambient-pointer {
+    display: none;
+  }
+}
