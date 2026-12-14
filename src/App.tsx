@@ -1,13 +1,14 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
-import Booking from "./pages/Booking";
-import Gallery from "./pages/Gallery";
-import Contact from "./pages/Contact";
-import Legal from "./pages/Legal";
-import NotFound from "./pages/NotFound";
-import AdminApp from "./admin/AdminApp";
+
+const Booking = lazy(() => import("./pages/Booking"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Legal = lazy(() => import("./pages/Legal"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const AdminApp = lazy(() => import("./admin/AdminApp"));
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -44,7 +45,7 @@ export default function App() {
           <Route path="/credits" element={<Legal page="credits" />} />
           <Route path="*" element={<NotFound />} />
         </Route>
-        <Route path="/admin/*" element={<AdminApp />} />
+        <Route path="/admin/*" element={<Suspense fallback={null}><AdminApp /></Suspense>} />
       </Routes>
     </>
   );

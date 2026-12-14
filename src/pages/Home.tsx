@@ -14,10 +14,10 @@ const Magnetic = lazy(() => import("../components/motion-primitives/magnetic").t
 
 const money = (cents: number) => new Intl.NumberFormat("cs-CZ", { style: "currency", currency: "CZK", maximumFractionDigits: 0 }).format(cents / 100);
 const serviceImages = [
-  "/images/studio-hero.jpg",
-  "/images/studio-colour.jpg",
-  "/images/studio-styling.jpg",
-  "/images/studio-interior.jpg",
+  "/images/studio-hero.webp",
+  "/images/studio-colour.webp",
+  "/images/studio-styling.webp",
+  "/images/studio-interior.webp",
 ];
 
 export default function Home() {
@@ -35,7 +35,7 @@ export default function Home() {
     <Suspense fallback={null}><CinematicScroll /></Suspense>
     <section className="salon-hero">
       <picture className="salon-hero-art" aria-hidden="true">
-        <img src="/images/studio-hero.jpg" alt="" fetchPriority="high" />
+        <img src="/images/studio-hero.webp" alt="" fetchPriority="high" />
       </picture>
       <div className="container salon-hero-inner">
         <Suspense fallback={<span className="eyebrow">{en ? "A little salon in Brno" : "Malé kadeřnické studio v Brně"}</span>}><TextEffect as="span" className="eyebrow" per="word" preset="fade-in-blur">{en ? "A little salon in Brno" : "Malé kadeřnické studio v Brně"}</TextEffect></Suspense>

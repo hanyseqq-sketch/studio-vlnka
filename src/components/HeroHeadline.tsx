@@ -106,7 +106,7 @@ export default function HeroHeadline({ lang }: { lang: "cs" | "en" }) {
         <div className="hero-look-frame">
           {LOOKS.map((look, index) => (
             <figure className={`hero-look-media${active === index ? " is-active" : ""}`} key={look.type}>
-              <img src={look.image} alt="" loading="eager" />
+              <img src={look.image} alt="" loading="lazy" />
               <span className="hero-look-index">0{index + 1}</span>
               <figcaption>
                 <span className="hero-look-title">{lang === "en" ? look.en : look.cs}</span>

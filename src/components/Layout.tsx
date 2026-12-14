@@ -27,7 +27,9 @@ export default function Layout() {
       ) : null}
       <ScrollReveal />
       <main id="main" key={location.pathname} className="page-shell">
-        <Outlet />
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </>

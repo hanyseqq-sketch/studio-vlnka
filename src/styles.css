@@ -3009,7 +3009,6 @@ h3.display {
   transition:
     transform 0.7s var(--ease-slow),
     opacity 0.4s var(--ease);
-  will-change: transform, opacity;
 }
 
 .hero-look-card.is-visible {
@@ -3205,8 +3204,7 @@ body::after {
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
   background-size: 160px 160px;
-  opacity: 0.16;
-  mix-blend-mode: overlay;
+  opacity: 0.06;
   content: "";
 }
 
@@ -3625,7 +3623,7 @@ body {
   background:
     linear-gradient(110deg, rgba(10, 10, 13, 0.93) 0%, rgba(17, 14, 11, 0.84) 55%, rgba(30, 22, 16, 0.68) 100%),
     radial-gradient(ellipse at 82% 50%, rgba(119, 82, 50, 0.28), transparent 40%),
-    url("/images/studio-interior.jpg") center / cover no-repeat;
+    url("/images/studio-interior.webp") center / cover no-repeat;
 }
 
 /* =========================================================
