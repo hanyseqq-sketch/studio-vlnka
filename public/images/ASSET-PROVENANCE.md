@@ -30,3 +30,8 @@ and update this manifest. No person, business or result is presented as belongin
   - License: Unsplash License (the Unsplash page lists it as free to use).
   - Use: illustrative dark salon atmosphere only; the photo depicts another barbershop and is not Studio Vlnka's premises.
   - Downloaded as WebP at 2400×1600; approximately 372 kB.
+
+## Studio interior reference (hero background)
+- File: `public/images/studio-interior-reference.jpg`
+- Source: reference image provided by project owner in chat (session f61ef52f790c, file 357d3e5d_7695.jpg), 2026-12-14.
+- Use: homepage hero background reference. License/ownership to be confirmed by project owner before public commercial reuse outside this project.

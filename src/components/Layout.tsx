@@ -12,7 +12,6 @@ export default function Layout() {
   const { t } = useI18n();
   const { settings } = useSite();
   const location = useLocation();
-
   const isHome = location.pathname === "/" || location.pathname === "/services";
 
   return (
