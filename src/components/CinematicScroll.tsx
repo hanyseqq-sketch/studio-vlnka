@@ -46,6 +46,24 @@ export default function CinematicScroll() {
         );
       });
 
+      gsap.utils.toArray<HTMLElement>(".service-art, .look-art").forEach((frame) => {
+        if (!frame.querySelector("img")) return;
+        gsap.fromTo(
+          frame,
+          { clipPath: "inset(0 0 100% 0)" },
+          {
+            clipPath: "inset(0 0 0% 0)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: frame,
+              start: "top 92%",
+              end: "top 58%",
+              scrub: true,
+            },
+          },
+        );
+      });
+
       const quote = document.querySelector<HTMLElement>(".salon-quote .quote-inner");
       if (quote) {
         gsap.fromTo(
