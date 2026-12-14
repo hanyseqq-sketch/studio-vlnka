@@ -121,6 +121,10 @@ mohou ztratit. Pro trvalá data je potřeba persistent disk nebo externí DB.
 - Playwright QA: 36 scénářů ve čtyřech rozlišeních je připraveno, ale
   nespouštělo se zde; ověřeno jen rozpoznání testů (`--list`).
 
+## Sestavení, nástroje a tým
+
+Podrobný popis buildu, nástrojů, týmového uspořádání a stavu jednotlivých nástrojů je v [`docs/TOOLING-AND-BUILD.md`](TOOLING-AND-BUILD.md).
+
 ## Jak pokračovat
 
 1. `git clone https://github.com/hanyseqq-sketch/studio-vlnka`
