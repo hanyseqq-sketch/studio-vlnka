@@ -81,11 +81,11 @@ mohou ztratit. Pro trvalá data je potřeba persistent disk nebo externí DB.
 
 ## Známé nedodělky (stav k tomuto zápisu)
 
-- V `src/lib/i18n.tsx`, `src/components/LocationMap.tsx`,
-  `src/admin/AdminLayout.tsx` a v logech `server/index.ts` zůstávají zbytky
-  původního hostelového textu (Primavera Hostel, Eixample, Barcelona).
-  Veřejné stránky, které text zadávají přímo v komponentách, jimi nejsou
-  zasažené, ale je potřeba je dočistit.
+- V `src/lib/i18n.tsx` zůstávají nepoužívané hostelové překladové klíče
+  (Primavera Hostel, Eixample, Barcelona) po odstraněných hotelových
+  stránkách. Veřejné stránky je nezobrazují, ale je vhodné je dočistit.
+- Server stále obsahuje starší API pro „rooms“ a administraci pokojů,
+  i když veřejný frontend už tyto stránky nemá.
 - Screenshoty v `docs/screenshots/` jsou ze staršího designu.
 - Rezervace neposílají e-maily a neberou platby; recenze a fotky jsou
   ilustrační.
