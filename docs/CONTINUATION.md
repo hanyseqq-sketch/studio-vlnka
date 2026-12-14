@@ -5,10 +5,21 @@ GitHub repozitáře, bez potřeby původní konverzace.
 
 ## Kde projekt žije
 
-- Repozitář: `https://github.com/hanyseqq-sketch/studio-vlnka` (větev `main`)
+- Repozitář: `https://github.com/hanyseqq-sketch/studio-vlnka`
+- Produkční větev: `main` (aktuálně commit `8cd7530`)
 - Nasazení: Render, služba `studio-vlnka`, viz `render.yaml`
 - Veřejná adresa: `https://studio-vlnka-1.onrender.com/`
 - Render nasazuje automaticky po každém pushi do `main`.
+
+## Větve v repozitáři
+
+| Větev | Význam |
+|---|---|
+| `main` | Produkční projekt, který běží na Renderu. Zdroj pravdy. |
+| `team/cinematic-wip` | Neověřená práce týmových agentů z paralelní kopie projektu (Lenis, cinematic komponenty, přepsané styly a i18n). NEBYLA sloučena do `main`, nemusí se buildit a nemá schválené fotografie. Zachována jen pro předání, aby se nic neztratilo. |
+
+Při pokračování vycházej z `main`; `team/cinematic-wip` ber jen jako
+inspiraci a po částech ji ověřuj.
 
 Zdroj pravdy je repozitář. Lokální složka v chatu je jen pracovní kopie.
 
@@ -39,7 +50,7 @@ Hlavní složky:
 Tmavý prémiový salon: hluboká černá/antracit (`#0a0a0d`), teplá tmavá hnědá,
 střídmé zlaté akcenty (`#d4b473`), krémová typografie. Fonty Fraunces
 (display) a Inter (text). Fotografie jsou ilustrační studio snímky
-(`public/images/studio-*.jpg`), žádné AI ilustrace ani cizí weby.
+(`public/images/studio-*.webp`), žádné AI ilustrace ani cizí weby.
 
 Klíčové soubory designu:
 
@@ -67,7 +78,11 @@ Ověření před commitem:
 ```bash
 npm run build   # typecheck + produkční build
 npm test        # API a cenové testy
+npm run test:e2e  # Playwright – jen na stroji s funkčním browserem/CI
 ```
+
+Playwright se v tomto sandboxu (Alpine/musl) nespustí. Testy a workflow
+jsou připravené pro GitHub Actions – podrobnosti v `docs/QA-AUTOMATION.md`.
 
 ## Co není v repu
 
@@ -90,6 +105,21 @@ mohou ztratit. Pro trvalá data je potřeba persistent disk nebo externí DB.
 - Rezervace neposílají e-maily a neberou platby; recenze a fotky jsou
   ilustrační.
 - `render.yaml` a Dockerfile počítají s Render Free bez persistentního disku.
+- `server/db.ts` seeduje obrázky `/images/service-*.svg` a
+  `/images/stylist-*.svg`, které v `public/images/` neexistují (404). Buď je
+  doplnit, nebo seed přemapovat na existující fotografie.
+- GitHub Actions workflow pro QA je připravený lokálně, ale do repa ho zatím
+  nelze pushnout bez tokenu se scope `workflow`. Postup je v
+  `docs/QA-AUTOMATION.md`.
+
+## Poslední stav (14. 12. 2026)
+
+- Build prošel, 9 Vitest testů prošlo opakovaně.
+- Fotografie jsou WebP (`public/images` ~516 kB místo původních 3,2 MB).
+- Hlavní JS bundle je rozdělený na route chunky (počáteční ~114,5 kB gzip).
+- Mrtvé hotelové stránky a komponenty byly odstraněny.
+- Playwright QA: 36 scénářů ve čtyřech rozlišeních je připraveno, ale
+  nespouštělo se zde; ověřeno jen rozpoznání testů (`--list`).
 
 ## Jak pokračovat
 
